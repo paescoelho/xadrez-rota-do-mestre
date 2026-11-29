@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v137</title>
+<title>Xadrez · Rota do Mestre — v138</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -2085,6 +2085,35 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 .v136-bal.lf::after{left:auto;right:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(-45deg)}
 .v136-bal.rt::after{left:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(135deg)}
 .v136-bal.up::after{left:var(--tail,50%)}
+.v138-row{display:flex;align-items:center;gap:9px;margin:2px 0 8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(220,181,92,.3);background:rgba(255,255,255,.03);font-size:13.5px}
+.v138-row b{color:#f0cf7a;white-space:nowrap;font-weight:700}
+.v138-row small{margin-left:auto;color:var(--mu);font-size:12px;white-space:nowrap}
+.v138-row.on small{color:#e8cf8e}
+.v138-sw{flex:none;width:40px;height:23px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:#3a3d44;position:relative;cursor:pointer;padding:0;transition:background .25s}
+.v138-sw i{position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#e9e3d4;transition:transform .25s cubic-bezier(.3,.7,.3,1.2)}
+.v138-row.on .v138-sw{background:#2f9c5a}.v138-row.on .v138-sw i{transform:translateX(17px)}
+.v138-lg{display:flex;gap:3px}.v138-lg i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.v138-msg{margin:-2px 0 8px;font-size:13.5px}
+.v138{position:absolute;inset:0;z-index:5;pointer-events:none}
+.v138-sel{position:absolute;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px #f0cf7a;border-radius:3px}
+.v138-snr{position:absolute;width:12.5%;height:12.5%;border-radius:50%;border:2px solid rgba(240,207,122,.95);box-shadow:0 0 12px rgba(240,207,122,.6);opacity:0}
+.v138-sq{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:flex-start;justify-content:flex-end}
+.v138-sq i{position:absolute;inset:9%;border-radius:24%;background:var(--c);opacity:.93;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 10px var(--c)}
+.v138-sq.nt i{background:transparent;box-shadow:inset 0 0 0 2.5px rgba(240,207,122,.95),0 0 10px rgba(240,207,122,.5);opacity:1}
+.v138-sq b{position:relative;margin:4% 7% 0 0;font:800 clamp(9px,2.6vw,13px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 2px #000}
+.v138-sq.pk i{box-shadow:inset 0 0 0 3px #fff,0 0 14px var(--c)}
+.v138-wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border-radius:99px;background:rgba(14,15,19,.9);color:#f0cf7a;font:600 13px system-ui,sans-serif}
+@media (prefers-reduced-motion:no-preference){
+ .v138-snr{animation:v138snr 1s cubic-bezier(.2,.6,.3,1) forwards}.v138-snr.s2{animation-delay:.18s}
+ .v138-sq{animation:v138in .45s cubic-bezier(.2,.8,.25,1.2) var(--dl,0ms) both}
+ .v138-sq.r2 i{animation:v138pl 1.15s ease-in-out infinite}
+ .v138-sq.nt i{animation:v138nt 1.6s ease-in-out infinite}
+}
+@keyframes v138snr{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
+@keyframes v138in{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes v138pl{0%,100%{opacity:.95}50%{opacity:.62}}
+@keyframes v138nt{0%,100%{opacity:1}50%{opacity:.55}}
+.bt-daltonico .v138-sq.g2 i,.bt-daltonico .v138-sq.g1 i{background:#0072B2}.bt-daltonico .v138-sq.r1 i,.bt-daltonico .v138-sq.r2 i{background:#E69F00}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */
@@ -82621,6 +82650,176 @@ var V136=(function(){
 })();
 try{V136.migrate();}catch(e){}
 Pages.openings=V136.openings;
+
+/* ======================= v138 · Radar do Mentor =======================
+   No modo Mentor, uma linha com o botão "Radar", a legenda das cores e as cargas (3 por partida).
+   Com o radar ligado, tocar numa peça solta uma onda e acende as casas possíveis em cor neutra: o aprendiz PALPITA
+   a melhor casa e só então o radar revela a cor de cada lance (Stockfish, só os lances daquela peça):
+   verde forte = melhor, verde claro = bom, cinza = neutro, vermelho claro = imprecisão, vermelho escuro piscando = erro grave.
+   Tocar numa casa colorida mostra o porquê (a resposta do adversário em vermelho ou a ideia seguinte em verde);
+   tocar de novo joga o lance. Palpite certo devolve a carga. Usar o radar conta como dica. */
+var V138=(function(){
+ var V={MAX:3};
+ V.T={g2:['Melhor','#2fb565','✓✓'],g1:['Bom','#8fe09b','✓'],n:['Neutro','#b8bcc2','·'],r1:['Imprecisão','#f2948b','?'],r2:['Erro grave','#d93a32','??']};
+ var NM=['','peão','cavalo','bispo','torre','dama','rei'],FEM={4:1,5:1};
+ V.d=function(){var d=Profile.d;if(!d.v138)d.v138={on:false};return d.v138;};
+ V.g=function(){var g=App.G;return g&&g.coach&&g.over==null&&g.peek==null?g:null;};
+ V.left=function(g){if(!g._rad)g._rad={left:V.MAX};return g._rad.left;};
+ V.calm=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+ V.bd=function(){return UiJs.root&&UiJs.root.querySelector('.bcol .board');};
+ V.vis=function(s,flip){var f=s&7,r=s>>3;return [flip?7-f:f,flip?r:7-r];};
+ V.layer=function(){var b=V.bd();if(!b)return null;var l=b.querySelector('.v138');if(!l){l=document.createElement('div');l.className='v138';b.appendChild(l);}return l;};
+ V.off=function(){var b=V.bd();if(b){var l=b.querySelector('.v138');if(l)l.remove();}try{V136.bubble(null);}catch(e){}
+  var B=UiJs.board;if(B&&V.S){B.onSquare=null;if(V.S.arrowsSaved)B.arrows=V.S.arrowsSaved;B.draw();}V.S=null;V.row();};
+
+ /* ---------- linha do botão ---------- */
+ V.row=function(){
+  var g=V.g();var old=document.querySelector('.v138-row');
+  if(!g){if(old)old.remove();return;}
+  var host=document.querySelector('.bp .panel .col');if(!host)return;
+  if(!old){old=document.createElement('div');old.className='v138-row';host.insertBefore(old,host.firstChild);}
+  else if(old.parentNode!==host)host.insertBefore(old,host.firstChild);
+  var on=V.d().on,n=V.left(g);
+  old.classList.toggle('on',on);
+  old.innerHTML='<button type="button" class="v138-sw" role="switch" aria-checked="'+on+'" aria-label="Radar"><i></i></button><b>📡 Radar</b>'+
+   '<span class="v138-lg" aria-hidden="true">'+['g2','g1','n','r1','r2'].map(function(k){return '<i style="--c:'+V.T[k][1]+'" title="'+V.T[k][0]+'"></i>';}).join('')+'</span>'+
+   '<small>'+(on?(V.S&&V.S.phase==='guess'?'palpite!':'×'+n):'toque numa peça')+'</small>';
+  old.querySelector('.v138-sw').onclick=function(){var d=V.d();d.on=!d.on;Profile.save();if(!d.on)V.off();V.row();
+   if(d.on)UiJs.toast('Radar ligado: toque numa peça sua.');};
+  old.title='Melhor · Bom · Neutro · Imprecisão · Erro grave';
+ };
+
+ /* ---------- avaliação dos lances da peça (Stockfish) ---------- */
+ V.eval=function(fen,moves,cb){
+  if(!SF.ok()&&SF.failed){cb(null);return;}
+  SF.go({fen:fen,depth:11,movetime:900,multipv:moves.length,searchmoves:moves.join(' ')},function(r){
+   if(!r||!r.lines||!r.lines.length){cb(null);return;}
+   var out={},best=null;
+   r.lines.forEach(function(l){if(!l.pv||!l.pv.length)return;var u=l.pv[0],sc=SF.score(l);if(!out[u]||out[u].depth<l.depth)out[u]={u:u,sc:sc,pv:l.pv,mate:l.mate};});
+   for(var k in out)if(best==null||out[k].sc>best)best=out[k].sc;
+   var arr=[];for(var k2 in out)arr.push(out[k2]);arr.sort(function(a,b){return b.sc-a.sc;});
+   arr.forEach(function(m,i){var loss=Math.max(0,Coach.winPct(best)-Coach.winPct(m.sc));m.loss=loss;
+    m.t=i===0?'g2':(loss<=3?'g1':(loss<=8?'n':(loss<=18?'r1':'r2')));if(m.mate!=null&&m.mate<0)m.t='r2';});
+   cb(arr);
+  });
+ };
+ V.reason=function(fen,m){
+  try{
+   var p=Engine.posFromFEN(fen),mv=Engine.uciToMove(p,m.u),san=Engine.moveToSAN(p,mv),capT=Math.abs(p.board[V.sqi(m.u.substr(2,2))]);
+   var q=Engine.posFromFEN(fen);Engine.makeMove(q,mv);var chk=Engine.inCheck(q);
+   var the=function(t){return (FEM[t]?'a ':'o ')+NM[t];};
+   if(m.mate!=null&&m.mate>0)return {txt:san+': leva a mate em '+m.mate+'!',ar:null};
+   if(m.mate!=null&&m.mate<0)return {txt:san+': o adversário dá mate em '+(-m.mate)+'.',ar:m.pv[1]?[m.pv[1],1]:null};
+   if(m.t==='r1'||m.t==='r2'){
+    var rep=m.pv[1];if(!rep)return {txt:san+': piora a sua posição.',ar:null};
+    var rs=Engine.moveToSAN(q,Engine.uciToMove(q,rep)),rc=Math.abs(q.board[V.sqi(rep.substr(2,2))]),rp=Math.abs(q.board[V.sqi(rep.substr(0,2))]);
+    var who=(FEM[rp]?'a ':'o ')+NM[rp]+' de '+rep.substr(0,2);
+    var mine=function(t){return (FEM[t]?'a sua ':'o seu ')+NM[t];};
+    var txt=rc?('Se você jogar '+san+', '+who+' captura '+mine(rc)+' em '+rep.substr(2,2)+'.'):('Se você jogar '+san+', a resposta '+rs+' deixa o adversário melhor.');
+    return {txt:txt,ar:[rep,1]};
+   }
+   if(m.t==='g2'||m.t==='g1'){
+    var bits=[];if(capT)bits.push('captura '+the(capT));if(chk)bits.push('dá xeque');
+    /* o que a peça passa a atacar na casa nova */
+    try{var to=m.u.substr(2,2),f2=Engine.toFEN(q).split(' ');f2[1]=f2[1]==='w'?'b':'w';f2[3]='-';var q3=Engine.posFromFEN(f2.join(' '));
+     var tgt=[];Engine.legalMoves(q3).forEach(function(mm){var uu=Engine.moveToUCI(mm);if(uu.substr(0,2)!==to)return;var v=Math.abs(q3.board[V.sqi(uu.substr(2,2))]);if(v&&v!==6&&tgt.indexOf(uu.substr(2,2))<0&&tgt.length<2){tgt.push(uu.substr(2,2));}});
+     V.lastT=tgt;if(tgt.length&&!chk)bits.push('ataca '+tgt.map(function(x){return the(Math.abs(q3.board[V.sqi(x)]))+' de '+x;}).join(' e '));}catch(e){}
+    var idea=m.pv[2],ar=null,txt,tail='';
+    if(idea){var q2=Engine.posFromFEN(Engine.toFEN(q));var r1=Engine.uciToMove(q2,m.pv[1]);if(r1>=0){var rsn=Engine.moveToSAN(q2,r1);Engine.makeMove(q2,r1);var i2=Engine.uciToMove(q2,idea);if(i2>=0){tail=' Se o adversário responder '+(App.G&&App.G.human===1?'...':'')+rsn+', o plano segue com '+Engine.moveToSAN(q2,i2)+'.';ar=[idea,0];}}}
+    txt=san+(bits.length?': '+bits.join(', ')+'.':': melhora a peça sem dar nada ao adversário.')+tail;txt=txt.replace(': captura',': captura').replace(/^/,'');
+    return {txt:txt,ar:ar};
+   }
+   return {txt:san+': possível, mas sem ganho claro.',ar:null};
+  }catch(e){return {txt:'',ar:null};}
+ };
+ V.sqi=function(n){return Engine.nameSq(n);};
+
+ /* ---------- desenho ---------- */
+ V.paint=function(){
+  var S=V.S,l=V.layer();if(!S||!l)return;var flip=UiJs.board.flip;
+  var h='',p=V.vis(S.from,flip);
+  h+='<div class="v138-sel" style="left:'+p[0]*12.5+'%;top:'+p[1]*12.5+'%"></div>';
+  if(S.wave){h+='<div class="v138-snr" style="left:'+p[0]*12.5+'%;top:'+p[1]*12.5+'%"></div><div class="v138-snr s2" style="left:'+p[0]*12.5+'%;top:'+p[1]*12.5+'%"></div>';S.wave=false;}
+  S.tg.forEach(function(u,i){var to=V.sqi(u.substr(2,2)),q=V.vis(to,flip),m=S.res&&S.phase==='show'?S.map[u]:null,t=m?V.T[m.t]:null;
+   var d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+   h+='<div class="v138-sq'+(m?' '+m.t:' nt')+(S.guess===u?' gs':'')+(S.pick===u?' pk':'')+'" style="left:'+q[0]*12.5+'%;top:'+q[1]*12.5+'%;--c:'+(t?t[1]:'#f0cf7a')+';--dl:'+(S.fresh?Math.round(120+d*70):0)+'ms"><i></i>'+(m?'<b>'+t[2]+'</b>':'')+'</div>';});
+  if(S.phase==='wait')h+='<div class="v138-wait"><span>Analisando…</span></div>';
+  l.innerHTML=h;S.fresh=false;
+ };
+ V.panel=function(msg,cls){var r=document.querySelector('.v138-row');if(!r)return;var o=document.querySelector('.v138-msg');if(!o){o=document.createElement('p');r.parentNode.insertBefore(o,r.nextSibling);}o.className='v138-msg '+(cls||'');o.innerHTML=msg;};
+
+ /* ---------- fluxo ---------- */
+ V.start=function(sq){
+  var g=V.g();if(!g||!V.d().on)return;
+  var B=UiJs.board;if(!B||!B.legal||g.pos.turn!==g.human||g.busy||g.fbPending)return;
+  var fn=Engine.sqName(sq),tg=B.legal.filter(function(u){return u.substr(0,2)===fn;});
+  var seen={};tg=tg.filter(function(u){var k=u.substr(0,4);if(seen[k])return false;seen[k]=1;return true;});
+  if(!tg.length)return;
+  if(V.left(g)<=0){V.panel('Sem cargas de radar nesta partida. Na próxima você recebe '+V.MAX+' de novo.','muted small');return;}
+  var fen=Engine.toFEN(g.pos);
+  V.S={from:sq,tg:tg,fen:fen,phase:'guess',res:null,map:{},wave:!V.calm(),fresh:true,arrowsSaved:B.arrows.slice()};
+  B.onSquare=V.click;
+  V.paint();V.row();
+  V.panel(tg.length===1?'Só existe um lance com esta peça. Toque nele para ver a avaliação.':'<b>Palpite:</b> qual destas '+tg.length+' casas é a melhor? Toque nela. Acertando, a carga volta.','gold');
+  var S=V.S;
+  V.eval(fen,tg.map(function(u){return u.substr(0,4)+(u.length>4?u.charAt(4):'');}),function(arr){
+   if(V.S!==S)return;
+   if(!arr){V.panel('O radar precisa do Stockfish, que não carregou neste aparelho. Tente de novo em instantes.','bad');S.failed=true;return;}
+   S.res=arr;arr.forEach(function(m){S.map[m.u]=m;S.map[m.u.substr(0,4)]=m;});
+   tg.forEach(function(u){if(!S.map[u])S.map[u]=S.map[u.substr(0,4)];});
+   if(S.phase==='wait')V.reveal();
+  });
+ };
+ V.reveal=function(){
+  var S=V.S,g=V.g();if(!S||!g)return;
+  if(!S.res){S.phase='wait';V.paint();return;}
+  S.phase='show';
+  /* conta como dica */
+  if(g.rated){g.rated=false;g.unrated='Radar usado: esta partida não vale pontos.';try{App.saveCurrent();}catch(e){}}
+  var m=S.map[S.guess],best=S.res[0],right=m&&(m.t==='g2'||(m.t==='g1'&&m.loss<=1.5));
+  g._rad.left=Math.max(0,g._rad.left-(right?0:1));
+  var rk=S.res.indexOf(m)+1;
+  V.paint();V.row();
+  var t=V.T[m.t];
+  V.panel((right?'<b>Acertou!</b> A carga voltou. ':'Seu palpite: <b>'+rk+'º</b> de '+S.res.length+' ('+t[0].toLowerCase()+'). ')+'Toque numa casa para ver o porquê; toque de novo para jogar.',right?'good':'');
+  V.explain(S.guess);
+ };
+ V.explain=function(u){
+  var S=V.S,B=UiJs.board;if(!S)return;var m=S.map[u];if(!m)return;S.pick=u;
+  V.lastT=[];var r=V.reason(S.fen,m),t=V.T[m.t];
+  B.arrows=S.arrowsSaved.slice();
+  if(r.ar){var a=r.ar[0];B.arrows.push([V.sqi(a.substr(0,2)),V.sqi(a.substr(2,2)),r.ar[1]]);}
+  B.draw();V.paint();
+  try{V136.G['rd'+m.t]=[t[0],t[1]];var key=[Engine.sqName(S.from)].concat(S.tg.map(function(x){return x.substr(2,2);}));if(r.ar)key.push(r.ar[0].substr(0,2),r.ar[0].substr(2,2));key=key.concat(V.lastT||[]);V136.arr=r.ar?[[r.ar[0].substr(0,2),r.ar[0].substr(2,2),0]]:[];
+   V136.bubble(u.substr(2,2),r.txt,'rd'+m.t,B.flip,key,V136.occ(S.fen));}catch(e){}
+ };
+ V.click=function(s){
+  var S=V.S,B=UiJs.board;if(!S){B.onSquare=null;return;}
+  var fn=Engine.sqName(s),u=S.tg.filter(function(x){return x.substr(2,2)===fn;})[0];
+  if(u){
+   if(S.phase==='guess'){S.guess=u;S.pick=u;V.reveal();return;}
+   if(S.phase==='wait')return;
+   if(S.phase==='show'){if(S.pick===u){var mv=u.substr(0,4);V.off();B.onMove(mv);return;}V.explain(u);return;}
+  }
+  /* outra casa: sai do radar e deixa o toque seguir normalmente (ex.: escolher outra peça) */
+  V.off();
+  var b=V.bd(),f=s&7,r=s>>3,vi=(B.flip?r:7-r)*8+(B.flip?7-f:f);var el=b&&b.children[vi];if(el)el.click();
+ };
+ return V;
+})();
+(function(){
+ var od=App.drawGame;App.drawGame=function(){
+  var S=V138.S;var r=od.apply(this,arguments);
+  try{var g=V138.g();
+   if(!g||g.pos.turn!==g.human){if(S)V138.off();}
+   else if(S){var l=V138.layer();V138.paint();}
+   V138.row();
+   /* o jogo refaz board.onSel a cada desenho: embrulha de novo toda vez */
+   var B=UiJs.board;if(B&&g&&B.onSel&&!B.onSel._v138){var os=B.onSel,w=function(s){try{os(s);}catch(e){}if(V138.d().on&&V138.g())V138.start(s);};w._v138=1;B.onSel=w;}
+   if(S&&B&&V138.S===S)B.onSquare=V138.click;
+  }catch(e){if(window.console)console.error(e);}
+  return r;};
+})();
 
 Main.main();
 })(typeof exports != "undefined" ? exports : typeof window != "undefined" ? window : typeof self != "undefined" ? self : this, typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : this);

@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v137</title>
+<title>Xadrez · Rota do Mestre — v138</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -1944,6 +1944,35 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 .v136-bal.lf::after{left:auto;right:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(-45deg)}
 .v136-bal.rt::after{left:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(135deg)}
 .v136-bal.up::after{left:var(--tail,50%)}
+.v138-row{display:flex;align-items:center;gap:9px;margin:2px 0 8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(220,181,92,.3);background:rgba(255,255,255,.03);font-size:13.5px}
+.v138-row b{color:#f0cf7a;white-space:nowrap;font-weight:700}
+.v138-row small{margin-left:auto;color:var(--mu);font-size:12px;white-space:nowrap}
+.v138-row.on small{color:#e8cf8e}
+.v138-sw{flex:none;width:40px;height:23px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:#3a3d44;position:relative;cursor:pointer;padding:0;transition:background .25s}
+.v138-sw i{position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#e9e3d4;transition:transform .25s cubic-bezier(.3,.7,.3,1.2)}
+.v138-row.on .v138-sw{background:#2f9c5a}.v138-row.on .v138-sw i{transform:translateX(17px)}
+.v138-lg{display:flex;gap:3px}.v138-lg i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.v138-msg{margin:-2px 0 8px;font-size:13.5px}
+.v138{position:absolute;inset:0;z-index:5;pointer-events:none}
+.v138-sel{position:absolute;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px #f0cf7a;border-radius:3px}
+.v138-snr{position:absolute;width:12.5%;height:12.5%;border-radius:50%;border:2px solid rgba(240,207,122,.95);box-shadow:0 0 12px rgba(240,207,122,.6);opacity:0}
+.v138-sq{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:flex-start;justify-content:flex-end}
+.v138-sq i{position:absolute;inset:9%;border-radius:24%;background:var(--c);opacity:.93;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 10px var(--c)}
+.v138-sq.nt i{background:transparent;box-shadow:inset 0 0 0 2.5px rgba(240,207,122,.95),0 0 10px rgba(240,207,122,.5);opacity:1}
+.v138-sq b{position:relative;margin:4% 7% 0 0;font:800 clamp(9px,2.6vw,13px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 2px #000}
+.v138-sq.pk i{box-shadow:inset 0 0 0 3px #fff,0 0 14px var(--c)}
+.v138-wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border-radius:99px;background:rgba(14,15,19,.9);color:#f0cf7a;font:600 13px system-ui,sans-serif}
+@media (prefers-reduced-motion:no-preference){
+ .v138-snr{animation:v138snr 1s cubic-bezier(.2,.6,.3,1) forwards}.v138-snr.s2{animation-delay:.18s}
+ .v138-sq{animation:v138in .45s cubic-bezier(.2,.8,.25,1.2) var(--dl,0ms) both}
+ .v138-sq.r2 i{animation:v138pl 1.15s ease-in-out infinite}
+ .v138-sq.nt i{animation:v138nt 1.6s ease-in-out infinite}
+}
+@keyframes v138snr{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
+@keyframes v138in{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes v138pl{0%,100%{opacity:.95}50%{opacity:.62}}
+@keyframes v138nt{0%,100%{opacity:1}50%{opacity:.55}}
+.bt-daltonico .v138-sq.g2 i,.bt-daltonico .v138-sq.g1 i{background:#0072B2}.bt-daltonico .v138-sq.r1 i,.bt-daltonico .v138-sq.r2 i{background:#E69F00}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */

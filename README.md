@@ -5,6 +5,14 @@
 Treinador de xadrez em português: jogue contra o Aprendiz, resolva mais de 17 mil problemas reais e acompanhe como você pensa.
 Roda no navegador (celular e computador), pode ser instalado como aplicativo e funciona sem internet depois da primeira visita.
 
+## v138 · Radar do Mentor
+
+- No modo Mentor, uma linha só com o botão "📡 Radar", a legenda das cores e as cargas (×3 por partida).
+- Com o radar ligado, tocar numa peça solta uma onda e acende as casas possíveis em cor neutra: o aprendiz palpita a melhor casa e só então o radar revela a cor de cada lance (verde forte = melhor, verde claro = bom, cinza = neutro, vermelho claro = imprecisão, vermelho escuro piscando = erro grave), com símbolos ✓✓ ✓ · ? ?? (no tema Daltônico, azul e laranja).
+- Avaliação pelo Stockfish do jogo, só nos lances daquela peça (MultiPV com searchmoves); a cor vem da queda na chance de vitória em relação ao melhor lance.
+- Tocar numa casa colorida mostra o porquê num balão (quem captura o quê no vermelho; o que a peça passa a atacar e o plano seguinte no verde), com a seta da resposta ou da ideia; tocar de novo joga o lance.
+- Palpite certo (melhor lance ou equivalente) devolve a carga. Usar o radar conta como dica: a partida deixa de valer pontos.
+
 ## v137 · Aberturas integradas: aulas para todas as variantes, teste depois das aulas
 
 - A página de Aberturas virou um cartão por abertura (Brancas / Pretas contra 1.e4 / Pretas contra 1.d4), com barra de progresso das aulas; a lista separada só de treino saiu.
