@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v136</title>
+<title>Xadrez · Rota do Mestre — v137</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -1902,7 +1902,7 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 .v136-it span b{display:block;font-size:14.5px}.v136-it small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
 .v136-it i{flex:none;font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid rgba(220,181,92,.45);color:#e8cf8e}
 .v136-it i.ok{border-color:rgba(95,209,111,.55);color:#8fe09b}.v136-it i.nw{background:rgba(220,181,92,.14)}
-.v136-bal{position:absolute;z-index:6;max-width:58%;width:max-content;padding:7px 10px 8px;border-radius:12px;background:rgba(14,15,19,.94);border:1px solid rgba(240,207,122,.55);box-shadow:0 8px 22px rgba(0,0,0,.5);pointer-events:none;text-align:center}
+.v136-bal{position:absolute;z-index:6;box-sizing:border-box;padding:7px 10px 8px;border-radius:12px;background:rgba(14,15,19,.94);border:1px solid rgba(240,207,122,.55);box-shadow:0 8px 22px rgba(0,0,0,.5);pointer-events:none;text-align:center}
 .v136-bal::after{content:'';position:absolute;left:var(--tail,50%);bottom:-7px;width:12px;height:12px;background:inherit;border-right:1px solid rgba(240,207,122,.55);border-bottom:1px solid rgba(240,207,122,.55);transform:translateX(-50%) rotate(45deg)}
 .v136-bal.dn::after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
 .v136-bal em{display:inline-block;font-style:normal;font:700 9.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:3px}
@@ -1934,6 +1934,16 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 @keyframes v136pop{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes v136ring{0%{opacity:0;transform:scale(1.25)}30%{opacity:1;transform:scale(1)}100%{opacity:1}}
 @keyframes v136up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.v136-it span{min-width:0;flex:1}.v136-it u{display:block;height:3px;margin-top:7px;border-radius:9px;background:linear-gradient(90deg,#c99a3e var(--p),rgba(255,255,255,.08) var(--p));text-decoration:none}
+.v136-it i.go{border-color:rgba(90,169,230,.6);color:#9cd0ff}
+.v136-top{padding:12px 13px;border-radius:14px;border:1px solid rgba(220,181,92,.3);background:rgba(255,255,255,.03);margin-bottom:6px}
+.v136-top small{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}.v136-top b{display:block;font-family:Cinzel,Georgia,serif;color:#f0cf7a;font-size:14.5px}
+.v136-top ul{margin:6px 0 0;padding-left:18px;color:#e6dcc4;font-size:13.5px;line-height:1.5}
+.v136-lock{padding:12px 13px;border-radius:14px;border:1px dashed rgba(220,181,92,.4);margin-bottom:8px}.v136-lock b{color:#f0cf7a;font-size:14px}.v136-lock small{display:block;color:var(--mu);margin-top:5px}
+.v136-pb{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.v136-pb i{display:block;height:100%;background:linear-gradient(90deg,#c99a3e,#f3d98c)}
+.v136-bal.lf::after{left:auto;right:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(-45deg)}
+.v136-bal.rt::after{left:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(135deg)}
+.v136-bal.up::after{left:var(--tail,50%)}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */

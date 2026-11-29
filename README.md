@@ -5,6 +5,15 @@
 Treinador de xadrez em português: jogue contra o Aprendiz, resolva mais de 17 mil problemas reais e acompanhe como você pensa.
 Roda no navegador (celular e computador), pode ser instalado como aplicativo e funciona sem internet depois da primeira visita.
 
+## v137 · Aberturas integradas: aulas para todas as variantes, teste depois das aulas
+
+- A página de Aberturas virou um cartão por abertura (Brancas / Pretas contra 1.e4 / Pretas contra 1.d4), com barra de progresso das aulas; a lista separada só de treino saiu.
+- Dentro de cada abertura: os planos, uma aula lance a lance para CADA variante do repertório (25 aulas no total, cerca de 200 lances novos explicados), o teste e o treino das linhas.
+- O teste só libera depois de assistir a todas as aulas da abertura e mistura perguntas de várias variantes. O treino das linhas (repetição espaçada) e a escolha para o repertório liberam depois de passar no teste (4 de 5).
+- Balão mais esperto: testa posições acima, abaixo, à esquerda e à direita da peça e escolhe a que não tampa a peça que mexeu, as peças das setas nem o caminho das setas; as demais peças também contam. Conferido nas 25 aulas, lance a lance, em celular e computador.
+- Treino livre ("Jogue como os mestres") e "Treinar linhas de hoje" continuam na página.
+- Textos das variantes em fonte/tools/lessons137.py.
+
 ## v136 · Aberturas: aula lance a lance para quem está começando
 
 - Centro de Treino > Aberturas ganha "Aprenda lance a lance": uma aula guiada para cada abertura do repertório (Italiana, Sistema Londres, Caro-Kann, Jogo Aberto, Gambito da Dama Recusado e Índia do Rei), com a linha principal inteira.
