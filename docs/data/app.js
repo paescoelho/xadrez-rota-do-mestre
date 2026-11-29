@@ -27088,10 +27088,11 @@ V23.coordIntro=function(){
  UiJs.stats([[String(v.coord.w),'recorde de Brancas'],[String(v.coord.b),'recorde de Pretas']]);
  UiJs.btns([['Jogar de Brancas',function(){V23.coordRun(false);},'pri'],['Jogar de Pretas',function(){V23.coordRun(true);}]]);
 };
-V23.coordRun=function(flip){
+V23.coordRun=function(flip,guide){
  StudyClock.set('estudo');
  UiJs.boardPage('Coordenadas',V23.coordIntro);
- var shell=UiJs.root.querySelector('.bp');if(shell)shell.classList.add('v23-nocoord');
+ var shell=UiJs.root.querySelector('.bp');if(shell&&!guide)shell.classList.add('v23-nocoord');
+ if(guide)return V23.coordGuide(flip);
  var b=UiJs.board,st={ok:0,bad:0,target:-1,end:Date.now()+30000,timer:null,done:false};
  b.fen='8/8/8/8/8/8/8/8 w - - 0 1';b.flip=flip;b.arrows=[];b.marks=[];b.legal=null;b.onMove=null;b.last=null;b.check=-1;b.blind=false;
  function pick(){var s;do{s=Math.floor(Math.random()*64);}while(s===st.target);st.target=s;}
@@ -27105,7 +27106,7 @@ V23.coordRun=function(flip){
    UiJs.p(st.ok+' acertos em 30 s'+(st.bad?' ('+st.bad+' erros)':'')+'.',rec?'big gold':'big');
    if(rec)UiJs.p('Novo recorde!','good');
    UiJs.p(st.ok>=20?'Excelente: o mapa do tabuleiro já está na sua cabeça.':st.ok>=12?'Bom ritmo. Repita alguns dias seguidos e passe de 20.':'Dica: aprenda primeiro as diagonais longas (a1-h8 e h1-a8) e as colunas centrais.','muted');
-   UiJs.btns([['De novo',function(){V23.coordRun(flip);},'pri'],['Voltar',V23.coordIntro]]);
+   UiJs.btns([['De novo',function(){V23.coordRun(flip);},'pri'],['Treino guiado',function(){V23.coordRun(flip,true);}],['Voltar',V23.coordIntro]]);
   }
  }
  b.onSquare=function(s){
@@ -27121,7 +27122,7 @@ V23.coordRun=function(flip){
  },1000);
 };
 /* --- cor da casa --- */
-V23.colorStart=function(){
+V23.colorQuiz=function(){
  StudyClock.set('estudo');
  var st={i:0,n:20,ok:0,t0:Date.now(),sq:-1,msg:''};
  function next(){var s;do{s=Math.floor(Math.random()*64);}while(s===st.sq);st.sq=s;}
@@ -27134,15 +27135,19 @@ V23.colorStart=function(){
    UiJs.p(st.ok+' de '+st.n+' em '+sec+' s.',rec?'big gold':'big');
    if(rec)UiJs.p('Novo recorde (vale com 19 ou 20 acertos).','good');
    UiJs.p('Regra de bolso: a1 é escura. Se a letra (a=1, b=2...) e o número têm a mesma paridade, a casa é escura; se são diferentes, é clara.','muted');
-   UiJs.btns([['De novo',V23.colorStart,'pri'],['Voltar',V23.vision]]);
+   UiJs.btns([['De novo',V23.colorQuiz,'pri'],['Rever as dicas',V23.colorStart],['Voltar',V23.vision]]);
    return;
   }
   UiJs.p('Pergunta '+(st.i+1)+' de '+st.n+' · acertos: '+st.ok,'muted');
   UiJs.html('<div class="v23-big">'+V23.sqName(st.sq)+'</div>');
-  if(st.msg)UiJs.p(st.msg,st.msg.charAt(0)==='C'?'good':'bad');
+  if(st.msg)UiJs.p(st.msg,st.msg.charAt(0)==='C'?'good':'bad v135-why');
   UiJs.btns([['Clara',function(){ans(true);},'pri'],['Escura',function(){ans(false);},'pri']]);
  }
- function ans(light){var r=isLight(st.sq)===light;if(r)st.ok++;st.msg=(r?'Certo: ':'Não: ')+V23.sqName(st.sq)+' é '+(isLight(st.sq)?'clara':'escura')+'.';st.i++;next();draw();}
+ function ans(light){var r=isLight(st.sq)===light;if(r)st.ok++;
+  var nm=V23.sqName(st.sq),L=(st.sq&7)+1,N=(st.sq>>3)+1,sum=L+N;
+  /* no erro, mostra a conta: assim o aprendiz entende por que, em vez de só decorar */
+  st.msg=r?('Certo: '+nm+' é '+(isLight(st.sq)?'clara':'escura')+'.'):('Não: '+nm+' é '+(isLight(st.sq)?'clara':'escura')+'. Conta: '+nm.charAt(0)+' = '+L+', '+L+' + '+N+' = '+sum+(sum%2?' (ímpar) → clara.':' (par) → escura.'));
+  st.i++;next();draw();}
  next();draw();
 };
 /* --- memória de posição --- */
@@ -37304,6 +37309,132 @@ var V131=(function(){
  return V;
 })();
 if(typeof V103!=='undefined'&&V103.build){(function(){var o=V103.build;V103.build=function(){var r=o.apply(this,arguments);try{V131.decorate(document.querySelector('.v103-setup .theme-picker')||document.querySelector('.theme-picker'));}catch(e){if(window.console)console.error(e);}return r;};})();}
+
+
+/* ======================= v135 · Treino de visão pensado para o aprendiz =======================
+   Coordenadas: antes do treino, um tabuleiro com o nome de todas as casas, visto de Brancas ou de Pretas (com giro animado),
+   e dicas para se localizar. Há um treino guiado (sem relógio, com as letras da borda e explicação no erro) antes do valendo.
+   Cor da casa: antes das perguntas, as dicas para gravar a cor (canto claro à direita, diagonais de uma cor só,
+   a conta da letra + número) e um tabuleiro onde se toca numa casa para ver a conta. No erro, o quiz mostra a conta. */
+var V135=(function(){
+ var V={};
+ V.F='abcdefgh';
+ V.light=function(f,r){return ((f+r)&1)===1;};           /* f e r de 0 a 7; a1 = (0,0) escura */
+ /* tabuleiro pequeno em HTML; opt.names mostra o nome em cada casa; opt.cls(f,r) devolve classes extras */
+ V.mini=function(par,flip,opt){
+  opt=opt||{};var w=UiJs.el('div','v135-bw'+(flip?' fl':''),par),h='<div class="v135-b">';
+  for(var row=0;row<8;row++)for(var col=0;col<8;col++){
+   var f=flip?7-col:col,r=flip?row:7-row,nm=V.F.charAt(f)+(r+1),c=V.light(f,r)?'l':'d';
+   var x=opt.cls?opt.cls(f,r):'';
+   h+='<i class="'+c+(x?' '+x:'')+'" data-s="'+nm+'">'+(opt.names?'<span>'+nm+'</span>':'')+'</i>';
+  }
+  h+='</div><div class="v135-fl">';for(var k=0;k<8;k++)h+='<b>'+V.F.charAt(flip?7-k:k)+'</b>';h+='</div><div class="v135-rk">';
+  for(var k2=0;k2<8;k2++)h+='<b>'+(flip?k2+1:8-k2)+'</b>';h+='</div>';
+  if(opt.you)h+='<div class="v135-you">▼ você joga daqui, de '+(flip?'Pretas':'Brancas')+'</div>';
+  w.innerHTML=h;return w;
+ };
+
+ /* ---------- Coordenadas ---------- */
+ V.side=false;
+ V.coordIntro=function(){
+  StudyClock.set('estudo');
+  UiJs.page('Coordenadas',V23.vision);
+  var v=V23.d(),flip=V.side;
+  UiJs.html('<div class="v135-lead"><b>Toda casa tem um nome: letra + número.</b> A letra diz a coluna (de <b>a</b> até <b>h</b>), o número diz a linha (de <b>1</b> até <b>8</b>). É como batalha naval: <b>e4</b> é a coluna <b>e</b> cruzando a linha <b>4</b>.</div>');
+  UiJs.seg('Ver o tabuleiro como',[['Brancas',function(){if(V.side){V.side=false;V.flipTo(false);}},!flip],['Pretas',function(){if(!V.side){V.side=true;V.flipTo(true);}},flip]]);
+  V.box=UiJs.el('div','v135-stage',UiJs.cur);
+  V.mini(V.box,flip,{names:true,you:true,cls:function(f,r){return (f===4&&r===3)?'hi':((f===0&&r===0)?'a1':'');}});
+  V.tipBox=UiJs.el('div','v135-tips',UiJs.cur);V.tips(flip);
+  UiJs.stats([[String(v.coord.w),'recorde de Brancas'],[String(v.coord.b),'recorde de Pretas']]);
+  UiJs.btns([['Treino guiado (sem relógio)',function(){V23.coordRun(V.side,true);},'pri'],['Valendo · 30 s',function(){V23.coordRun(V.side);}]]);
+  UiJs.p('Comece pelo guiado: as letras e números ficam na borda e, se errar, aparece por quê. No "valendo" a borda some e o relógio corre.','muted small');
+ };
+ V.tips=function(flip){
+  var T=flip?[
+   ['Tudo gira','De Pretas o tabuleiro fica de cabeça para baixo: a casa <b>a1</b> vai para o canto de cima à direita e a <b>h8</b> fica no seu canto de baixo à esquerda.'],
+   ['Letras ao contrário','Da sua esquerda para a direita você lê <b>h g f e d c b a</b>.'],
+   ['Números descendo','A linha 8 é a sua, perto de você; a linha 1 é a do adversário.'],
+   ['Âncora','Seu rei começa em <b>e8</b> e a sua dama em <b>d8</b>, numa casa escura: a dama fica na própria cor.'],
+   ['Centro','As quatro casas do meio continuam sendo <b>d4, e4, d5, e5</b>, só que vistas do outro lado.']
+  ]:[
+   ['O seu canto','De Brancas, a casa <b>a1</b> fica no seu canto de baixo à esquerda e a <b>h8</b> lá no canto de cima à direita.'],
+   ['Letras','Da esquerda para a direita: <b>a b c d e f g h</b>. Dica: a coluna <b>e</b> é a do rei.'],
+   ['Números subindo','A linha 1 é a sua, perto de você; os números crescem em direção ao adversário até a 8.'],
+   ['Âncora','Seu rei começa em <b>e1</b> e a sua dama em <b>d1</b>, numa casa clara: a dama fica na própria cor.'],
+   ['Centro','As quatro casas do meio são <b>d4, e4, d5, e5</b>. Achou uma, as outras estão coladas.']
+  ];
+  V.tipBox.innerHTML='<div class="v135-th">Dicas para se localizar</div>'+T.map(function(t,i){return '<div class="v135-tp" style="--i:'+i+'"><i>'+(i+1)+'</i><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div></div>';}).join('')+
+   '<div class="v135-tp" style="--i:5"><i>★</i><div><b>Sempre letra primeiro</b><span>Leia "e4" como "coluna e, linha 4". Ache a coluna pela letra e depois suba ou desça até o número.</span></div></div>';
+ };
+ V.flipTo=function(flip){
+  var w=V.box&&V.box.querySelector('.v135-bw');if(!w)return V.coordIntro();
+  var segs=UiJs.cur.querySelectorAll('.seg button, .seg .on');
+  try{[].forEach.call(UiJs.cur.querySelectorAll('.seg button'),function(b){b.classList.toggle('on',(b.textContent==='Pretas')===flip);});}catch(e){}
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var swap=function(){V.box.innerHTML='';var n=V.mini(V.box,flip,{names:true,you:true,cls:function(f,r){return (f===4&&r===3)?'hi':((f===0&&r===0)?'a1':'');}});V.tips(flip);
+   if(!calm){n.classList.add('v135-in');setTimeout(function(){n.classList.remove('v135-in');},700);}};
+  if(calm)return swap();
+  w.classList.add('v135-out');setTimeout(swap,330);
+ };
+
+ /* treino guiado: 10 casas, sem relógio, letras na borda; no erro explica a coluna e a linha do ponto de vista do jogador */
+ V.guide=function(flip){
+  var b=UiJs.board,st={ok:0,bad:0,n:10,target:-1,miss:0,msg:''};
+  b.fen='8/8/8/8/8/8/8/8 w - - 0 1';b.flip=flip;b.arrows=[];b.marks=[];b.legal=null;b.onMove=null;b.last=null;b.check=-1;b.blind=false;
+  function pick(){var s;do{s=Math.floor(Math.random()*64);}while(s===st.target);st.target=s;st.miss=0;}
+  function why(s){var f=s&7,r=s>>3,nm=Engine.sqName(s),fromLeft=flip?8-f:f+1,fromYou=flip?8-r:r+1;
+   return nm+' = coluna '+nm.charAt(0)+' ('+fromLeft+'ª a partir da sua esquerda) e linha '+(r+1)+' ('+fromYou+'ª a partir de você).';}
+  function draw(){
+   UiJs.panel();
+   if(st.ok>=st.n){
+    UiJs.bars('Treino guiado','Pronto!',false,true);
+    UiJs.p('Você achou '+st.n+' casas'+(st.bad?' com '+st.bad+' erro'+(st.bad>1?'s':''):' sem errar')+'.','big gold');
+    UiJs.p(st.bad<=2?'Pode ir para o "valendo": sem letras na borda e com 30 segundos.':'Faça mais uma rodada guiada; quando errar pouco, passe para o "valendo".','muted');
+    UiJs.btns([['Valendo · 30 s',function(){V23.coordRun(flip);},'pri'],['Guiado de novo',function(){V23.coordRun(flip,true);}],['Voltar',V23.coordIntro]]);
+    return;
+   }
+   UiJs.bars('Treino guiado · '+(flip?'Pretas':'Brancas'),'Casa '+(st.ok+1)+' de '+st.n,false,true);
+   UiJs.html('<div class="v23-big">'+Engine.sqName(st.target)+'</div>');
+   UiJs.p(st.msg||'Ache a letra na borda de baixo e o número na lateral; a casa fica no cruzamento.',st.msg?(st.msg.charAt(0)==='C'?'good':'bad v135-why'):'muted');
+  }
+  b.onSquare=function(s){
+   if(st.ok>=st.n)return;
+   if(s===st.target){st.ok++;b.marks=[[s,0]];st.msg='Certo! '+Engine.sqName(s)+'.';pick();}
+   else{st.bad++;st.miss++;b.marks=[[s,1],[st.target,3]];st.msg='Essa é '+Engine.sqName(s)+'. '+why(st.target);}
+   b.draw();draw();
+  };
+  pick();b.draw();draw();
+ };
+
+ /* ---------- Cor da casa ---------- */
+ V.colorIntro=function(){
+  StudyClock.set('estudo');
+  UiJs.page('Cor da casa',V23.vision);
+  UiJs.html('<div class="v135-lead"><b>Metade das casas é clara e metade é escura, sempre alternando.</b> Saber a cor de cabeça ajuda a ver os bispos (cada um anda numa cor só) e a planejar sem olhar o tabuleiro.</div>');
+  V.cbox=UiJs.el('div','v135-stage',UiJs.cur);
+  V.mini(V.cbox,false,{names:false,cls:function(f,r){var x=[];if(f===r)x.push('dg1');if(f+r===7)x.push('dg2');if((f===7&&r===0)||(f===0&&r===7))x.push('lc');if((f===0&&r===0)||(f===7&&r===7))x.push('dc');return x.join(' ');}});
+  var out=UiJs.el('div','v135-calc',UiJs.cur);out.innerHTML='Toque numa casa do tabuleiro para ver a conta.';
+  V.cbox.querySelector('.v135-b').onclick=function(e){var t=e.target.closest('i');if(!t)return;var nm=t.getAttribute('data-s'),L=nm.charCodeAt(0)-96,N=+nm.charAt(1),sm=L+N;
+   [].forEach.call(V.cbox.querySelectorAll('.v135-b i.pk'),function(x){x.classList.remove('pk');});t.classList.add('pk');
+   out.innerHTML='<b>'+nm+'</b>: '+nm.charAt(0)+' = '+L+' · '+L+' + '+N+' = <b>'+sm+'</b> → '+(sm%2?'ímpar → <b class="cl">clara</b>':'par → <b class="ds">escura</b>');};
+  var T=[
+   ['Claro à direita','Cada jogador tem uma casa <b>clara no canto de baixo à direita</b> (h1 para as Brancas, a8 para as Pretas). É assim que se arma o tabuleiro de verdade.'],
+   ['Os quatro cantos','<b>a1</b> e <b>h8</b> são escuras; <b>h1</b> e <b>a8</b> são claras.'],
+   ['Diagonais de uma cor só','Andando na diagonal a cor nunca muda. A grande diagonal <b>a1–h8</b> é toda escura; a <b>h1–a8</b> é toda clara (as duas marcadas no tabuleiro acima).'],
+   ['A conta que nunca falha','Troque a letra por número (a=1, b=2, c=3, d=4, e=5, f=6, g=7, h=8) e some com o número da casa. <b>Par = escura, ímpar = clara.</b> Ex.: e4 → 5 + 4 = 9, ímpar, clara.'],
+   ['Âncoras do centro','<b>e4</b> e <b>d5</b> são claras; <b>d4</b> e <b>e5</b> são escuras. A dama começa na própria cor: dama branca em d1 (clara), dama preta em d8 (escura).']
+  ];
+  var tb=UiJs.el('div','v135-tips',UiJs.cur);
+  tb.innerHTML='<div class="v135-th">Como gravar as cores</div>'+T.map(function(t,i){return '<div class="v135-tp" style="--i:'+i+'"><i>'+(i+1)+'</i><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div></div>';}).join('');
+  var v=V23.d();
+  UiJs.btns([['Começar · 20 perguntas',V23.colorQuiz,'pri'],['Voltar',V23.vision]]);
+  UiJs.p((v.color.best?'Seu recorde: '+v.color.best+' s. ':'')+'Se errar, o jogo mostra a conta daquela casa.','muted small');
+ };
+ return V;
+})();
+V23.coordIntro=V135.coordIntro;
+V23.coordGuide=V135.guide;
+V23.colorStart=V135.colorIntro;
 
 Main.main();
 })(typeof exports != "undefined" ? exports : typeof window != "undefined" ? window : typeof self != "undefined" ? self : this, typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : this);

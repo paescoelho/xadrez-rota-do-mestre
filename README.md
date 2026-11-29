@@ -5,6 +5,12 @@
 Treinador de xadrez em português: jogue contra o Aprendiz, resolva mais de 17 mil problemas reais e acompanhe como você pensa.
 Roda no navegador (celular e computador), pode ser instalado como aplicativo e funciona sem internet depois da primeira visita.
 
+## v135 · Treino de visão pensado para o aprendiz
+
+- Coordenadas: antes do treino, um tabuleiro com o nome de todas as casas, visto de Brancas ou de Pretas (troca com giro animado), "você joga daqui" na borda e cinco dicas para se localizar (letra primeiro, canto da a1, sentido dos números, âncoras do rei e da dama, centro).
+- Novo treino guiado: 10 casas, sem relógio, com letras e números na borda; no erro explica a coluna e a linha a partir da esquerda e de você. Depois, o "valendo" de 30 s sem a borda.
+- Cor da casa: antes das perguntas, tabuleiro com as duas grandes diagonais e os cantos marcados; tocar numa casa mostra a conta (letra vira número + número da casa: par = escura, ímpar = clara) e cinco dicas para gravar. No erro, o quiz mostra a conta daquela casa.
+
 ## v134 · Uma peça para cada tabuleiro nas prévias
 
 - Cada tema ganhou a sua peça, sempre com um lance legal dentro do 2×2: bispo (Turquesa, Nanquim), dama (Pelourinho, Praia, Caderno Bic), rei (Origami, Praça) na diagonal; torre (Pixel art, Sertão, Daltônico) deslizando na horizontal.

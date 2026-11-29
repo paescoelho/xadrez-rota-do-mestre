@@ -208,10 +208,11 @@ V23.coordIntro=function(){
  UiJs.stats([[String(v.coord.w),'recorde de Brancas'],[String(v.coord.b),'recorde de Pretas']]);
  UiJs.btns([['Jogar de Brancas',function(){V23.coordRun(false);},'pri'],['Jogar de Pretas',function(){V23.coordRun(true);}]]);
 };
-V23.coordRun=function(flip){
+V23.coordRun=function(flip,guide){
  StudyClock.set('estudo');
  UiJs.boardPage('Coordenadas',V23.coordIntro);
- var shell=UiJs.root.querySelector('.bp');if(shell)shell.classList.add('v23-nocoord');
+ var shell=UiJs.root.querySelector('.bp');if(shell&&!guide)shell.classList.add('v23-nocoord');
+ if(guide)return V23.coordGuide(flip);
  var b=UiJs.board,st={ok:0,bad:0,target:-1,end:Date.now()+30000,timer:null,done:false};
  b.fen='8/8/8/8/8/8/8/8 w - - 0 1';b.flip=flip;b.arrows=[];b.marks=[];b.legal=null;b.onMove=null;b.last=null;b.check=-1;b.blind=false;
  function pick(){var s;do{s=Math.floor(Math.random()*64);}while(s===st.target);st.target=s;}
@@ -225,7 +226,7 @@ V23.coordRun=function(flip){
    UiJs.p(st.ok+' acertos em 30 s'+(st.bad?' ('+st.bad+' erros)':'')+'.',rec?'big gold':'big');
    if(rec)UiJs.p('Novo recorde!','good');
    UiJs.p(st.ok>=20?'Excelente: o mapa do tabuleiro já está na sua cabeça.':st.ok>=12?'Bom ritmo. Repita alguns dias seguidos e passe de 20.':'Dica: aprenda primeiro as diagonais longas (a1-h8 e h1-a8) e as colunas centrais.','muted');
-   UiJs.btns([['De novo',function(){V23.coordRun(flip);},'pri'],['Voltar',V23.coordIntro]]);
+   UiJs.btns([['De novo',function(){V23.coordRun(flip);},'pri'],['Treino guiado',function(){V23.coordRun(flip,true);}],['Voltar',V23.coordIntro]]);
   }
  }
  b.onSquare=function(s){
@@ -241,7 +242,7 @@ V23.coordRun=function(flip){
  },1000);
 };
 /* --- cor da casa --- */
-V23.colorStart=function(){
+V23.colorQuiz=function(){
  StudyClock.set('estudo');
  var st={i:0,n:20,ok:0,t0:Date.now(),sq:-1,msg:''};
  function next(){var s;do{s=Math.floor(Math.random()*64);}while(s===st.sq);st.sq=s;}
@@ -254,15 +255,19 @@ V23.colorStart=function(){
    UiJs.p(st.ok+' de '+st.n+' em '+sec+' s.',rec?'big gold':'big');
    if(rec)UiJs.p('Novo recorde (vale com 19 ou 20 acertos).','good');
    UiJs.p('Regra de bolso: a1 é escura. Se a letra (a=1, b=2...) e o número têm a mesma paridade, a casa é escura; se são diferentes, é clara.','muted');
-   UiJs.btns([['De novo',V23.colorStart,'pri'],['Voltar',V23.vision]]);
+   UiJs.btns([['De novo',V23.colorQuiz,'pri'],['Rever as dicas',V23.colorStart],['Voltar',V23.vision]]);
    return;
   }
   UiJs.p('Pergunta '+(st.i+1)+' de '+st.n+' · acertos: '+st.ok,'muted');
   UiJs.html('<div class="v23-big">'+V23.sqName(st.sq)+'</div>');
-  if(st.msg)UiJs.p(st.msg,st.msg.charAt(0)==='C'?'good':'bad');
+  if(st.msg)UiJs.p(st.msg,st.msg.charAt(0)==='C'?'good':'bad v135-why');
   UiJs.btns([['Clara',function(){ans(true);},'pri'],['Escura',function(){ans(false);},'pri']]);
  }
- function ans(light){var r=isLight(st.sq)===light;if(r)st.ok++;st.msg=(r?'Certo: ':'Não: ')+V23.sqName(st.sq)+' é '+(isLight(st.sq)?'clara':'escura')+'.';st.i++;next();draw();}
+ function ans(light){var r=isLight(st.sq)===light;if(r)st.ok++;
+  var nm=V23.sqName(st.sq),L=(st.sq&7)+1,N=(st.sq>>3)+1,sum=L+N;
+  /* no erro, mostra a conta: assim o aprendiz entende por que, em vez de só decorar */
+  st.msg=r?('Certo: '+nm+' é '+(isLight(st.sq)?'clara':'escura')+'.'):('Não: '+nm+' é '+(isLight(st.sq)?'clara':'escura')+'. Conta: '+nm.charAt(0)+' = '+L+', '+L+' + '+N+' = '+sum+(sum%2?' (ímpar) → clara.':' (par) → escura.'));
+  st.i++;next();draw();}
  next();draw();
 };
 /* --- memória de posição --- */

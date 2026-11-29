@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v134</title>
+<title>Xadrez · Rota do Mestre — v135</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -2004,6 +2004,39 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 .fx-daltonico .qm2 em{position:absolute;left:3%;bottom:2%;font:700 9px/1 system-ui,sans-serif;font-style:normal;color:#000;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .fx-daltonico .qkn{z-index:3}
 @keyframes v131mk{0%,38%{opacity:0;transform:scale(.85)}44%,78%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+.v135-lead{margin:4px 0 12px;font-size:14px;line-height:1.5;color:var(--tx)}.v135-lead b{color:var(--gold2)}
+.v135-stage{display:flex;justify-content:center;margin:10px 0 8px;perspective:900px}
+.v135-bw{position:relative;width:min(84vw,320px);padding:0 0 18px 16px;transform-style:preserve-3d}
+.v135-b{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 2px rgba(220,181,92,.45)}
+.v135-b i{position:relative;display:flex;align-items:center;justify-content:center;font-style:normal;cursor:default}
+.v135-b i.l{background:#ecd9b4}.v135-b i.d{background:#a97b52}
+.v135-b i span{font:600 clamp(8px,2.3vw,11px)/1 system-ui,sans-serif;letter-spacing:-.2px;opacity:.78}
+.v135-b i.l span{color:#6d5434}.v135-b i.d span{color:#f6e6c8}
+.v135-b i.hi{box-shadow:inset 0 0 0 2.5px #e0a83a}.v135-b i.hi span{opacity:1;font-weight:800}
+.v135-b i.a1{box-shadow:inset 0 0 0 2.5px #6fc7ff}.v135-b i.a1 span{opacity:1;font-weight:800}
+.v135-fl,.v135-rk{position:absolute;display:flex;font:700 11px/1 system-ui,sans-serif;color:var(--gold2)}
+.v135-fl{left:16px;right:0;bottom:2px}.v135-fl b{flex:1;text-align:center}
+.v135-rk{left:0;top:0;bottom:18px;width:14px;flex-direction:column}.v135-rk b{flex:1;display:flex;align-items:center;justify-content:center}
+.v135-you{position:absolute;left:16px;right:0;bottom:-22px;text-align:center;font-size:12px;color:#cfc5ae}
+.v135-stage:has(.v135-you){margin-bottom:28px}
+.v135-tips{margin:6px 0 12px;padding:12px 12px 4px;border-radius:14px;border:1px solid rgba(220,181,92,.3);background:linear-gradient(180deg,rgba(36,31,20,.75),rgba(16,16,18,.75))}
+.v135-th{font-family:Cinzel,Georgia,serif;color:#f0cf7a;font-size:14.5px;margin-bottom:8px}
+.v135-tp{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.v135-tp>i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px/1 system-ui,sans-serif;font-style:normal;color:#1a1408;background:linear-gradient(180deg,#f3d98c,#c99a3e)}
+.v135-tp b{display:block;color:#f4ead2;font-size:13.5px;margin-bottom:1px}.v135-tp span{display:block;color:#cfc5ae;font-size:13px;line-height:1.45}.v135-tp span b{display:inline;color:var(--gold2)}
+.v135-calc{margin:4px auto 10px;max-width:340px;text-align:center;font-size:14px;color:#d9cfb6;min-height:20px}.v135-calc .cl{color:#f2e3c3}.v135-calc .ds{color:#c8915d}
+.v135-b i.dg1::after,.v135-b i.dg2::after{content:'';position:absolute;inset:34%;border-radius:50%}
+.v135-b i.dg1::after{background:rgba(80,40,10,.55)}.v135-b i.dg2::after{background:rgba(255,255,255,.75)}
+.v135-b i.lc{box-shadow:inset 0 0 0 2.5px #fff}.v135-b i.dc{box-shadow:inset 0 0 0 2.5px #3b2414}
+.v135-b i.pk{box-shadow:inset 0 0 0 3px #e0a83a;z-index:1}
+.v135-why{font-size:13.5px}
+@media (prefers-reduced-motion:no-preference){
+ .v135-bw.v135-out{transition:transform .33s cubic-bezier(.55,0,.75,.4),opacity .33s;transform:rotateZ(90deg) scale(.86);opacity:0}
+ .v135-bw.v135-in{animation:v135in .62s cubic-bezier(.2,.75,.25,1) both}
+ .v135-tp{animation:v135tp .5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms) both}
+}
+@keyframes v135in{from{transform:rotateZ(-90deg) scale(.86);opacity:0}to{transform:none;opacity:1}}
+@keyframes v135tp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */
@@ -2443,7 +2476,7 @@ window.XHD=(function(){
 <script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=4b4fb1cd66"};
+ var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=0348c0de0c"};
  var c=navigator.connection||{},slow=!!(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''));
  var box=document.createElement('div');box.id='boot';box.innerHTML='<div class="bt">Rota do Mestre</div><div class="bb"><i></i></div><div class="bs">Preparando o tabuleiro…</div>';document.body.appendChild(box);
  var bar=box.querySelector('i'),msg=box.querySelector('.bs'),done=0,total=F.res.length+(slow?0:F.intro.length+1)+1;
