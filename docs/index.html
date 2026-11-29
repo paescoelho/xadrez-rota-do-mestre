@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v135</title>
+<title>Xadrez · Rota do Mestre — v136</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -2037,6 +2037,44 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 }
 @keyframes v135in{from{transform:rotateZ(-90deg) scale(.86);opacity:0}to{transform:none;opacity:1}}
 @keyframes v135tp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.v136-sec{margin:6px 0 14px;padding:12px;border-radius:14px;border:1px solid rgba(220,181,92,.4);background:linear-gradient(180deg,rgba(36,31,20,.85),rgba(16,16,18,.85))}
+.v136-sh b{display:block;font-family:Cinzel,Georgia,serif;color:#f0cf7a;font-size:15px}.v136-sh span{display:block;color:#cfc5ae;font-size:13px;margin:3px 0 8px}
+.v136-it{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:6px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-align:left;cursor:pointer}
+.v136-it span b{display:block;font-size:14.5px}.v136-it small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.v136-it i{flex:none;font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid rgba(220,181,92,.45);color:#e8cf8e}
+.v136-it i.ok{border-color:rgba(95,209,111,.55);color:#8fe09b}.v136-it i.nw{background:rgba(220,181,92,.14)}
+.v136-bal{position:absolute;z-index:6;max-width:58%;width:max-content;padding:7px 10px 8px;border-radius:12px;background:rgba(14,15,19,.94);border:1px solid rgba(240,207,122,.55);box-shadow:0 8px 22px rgba(0,0,0,.5);pointer-events:none;text-align:center}
+.v136-bal::after{content:'';position:absolute;left:var(--tail,50%);bottom:-7px;width:12px;height:12px;background:inherit;border-right:1px solid rgba(240,207,122,.55);border-bottom:1px solid rgba(240,207,122,.55);transform:translateX(-50%) rotate(45deg)}
+.v136-bal.dn::after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
+.v136-bal em{display:inline-block;font-style:normal;font:700 9.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:3px}
+.v136-bal span{display:block;font:600 clamp(12px,3.3vw,14px)/1.3 system-ui,sans-serif;color:#f6eedc}
+.v136-ring{position:absolute;z-index:5;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px var(--g);border-radius:3px;pointer-events:none}
+.v136-prog{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:2px 0 10px}.v136-prog i{display:block;height:100%;background:linear-gradient(90deg,#c99a3e,#f3d98c);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.v136-card{padding:12px 13px;border-radius:14px;border:1px solid rgba(220,181,92,.28);background:rgba(255,255,255,.03);margin-bottom:10px}
+.v136-card p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#e6dcc4}
+.v136-h{display:block;font-family:Cinzel,Georgia,serif;color:#f0cf7a;font-size:14.5px;margin-bottom:6px}
+.v136-ol{margin:0;padding-left:20px;color:#e6dcc4;font-size:14px;line-height:1.5}.v136-ol b{color:#f0cf7a}
+.v136-hook{margin-top:8px!important}.v136-end ul{margin:0;padding-left:18px;color:#e6dcc4;font-size:13.5px;line-height:1.5}
+.v136-mv{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.v136-san{font:800 20px/1 Georgia,serif;color:#f6eedc}
+.v136-mv em,.v136-q em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;color:#111;background:var(--g)}
+.v136-mv small{color:var(--mu);font-size:12px}
+.v136-ctl{display:flex;justify-content:center;gap:10px;margin:4px 0 10px}
+.v136-b{width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer}
+.v136-b.pl{width:64px;background:linear-gradient(180deg,#f3d98c,#c99a3e);color:#1a1408;border-color:transparent;font-weight:800}
+.v136-b:disabled{opacity:.35;cursor:default}
+.v136-list{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.v136-list::-webkit-scrollbar{display:none}
+.v136-list span{flex:none;padding:5px 9px;border-radius:9px;font-size:13px;color:#cfc5ae;background:rgba(255,255,255,.04);border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.v136-list span.on{color:#1a1408;background:#f0cf7a}
+.v136-q{font-size:17px;text-align:center;margin:6px 0 10px;color:var(--tx);font-weight:600}.v136-q small{display:block;font-size:13px;font-weight:400;color:var(--mu);margin-top:6px}
+.v136-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.v136-op{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:14px;text-align:left;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ .v136-bal{animation:v136pop .45s cubic-bezier(.2,.8,.25,1.15) both}
+ .v136-ring{animation:v136ring 1.2s ease-out both}
+ .v136-card{animation:v136up .4s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes v136pop{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes v136ring{0%{opacity:0;transform:scale(1.25)}30%{opacity:1;transform:scale(1)}100%{opacity:1}}
+@keyframes v136up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */
@@ -2476,7 +2514,7 @@ window.XHD=(function(){
 <script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=633b31e918"};
+ var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=4ecc09e8dc"};
  var c=navigator.connection||{},slow=!!(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''));
  var box=document.createElement('div');box.id='boot';box.innerHTML='<div class="bt">Rota do Mestre</div><div class="bb"><i></i></div><div class="bs">Preparando o tabuleiro…</div>';document.body.appendChild(box);
  var bar=box.querySelector('i'),msg=box.querySelector('.bs'),done=0,total=F.res.length+(slow?0:F.intro.length+1)+1;

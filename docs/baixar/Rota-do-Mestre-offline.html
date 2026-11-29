@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v135</title>
+<title>Xadrez · Rota do Mestre — v136</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -2037,6 +2037,44 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 }
 @keyframes v135in{from{transform:rotateZ(-90deg) scale(.86);opacity:0}to{transform:none;opacity:1}}
 @keyframes v135tp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.v136-sec{margin:6px 0 14px;padding:12px;border-radius:14px;border:1px solid rgba(220,181,92,.4);background:linear-gradient(180deg,rgba(36,31,20,.85),rgba(16,16,18,.85))}
+.v136-sh b{display:block;font-family:Cinzel,Georgia,serif;color:#f0cf7a;font-size:15px}.v136-sh span{display:block;color:#cfc5ae;font-size:13px;margin:3px 0 8px}
+.v136-it{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:6px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-align:left;cursor:pointer}
+.v136-it span b{display:block;font-size:14.5px}.v136-it small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.v136-it i{flex:none;font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid rgba(220,181,92,.45);color:#e8cf8e}
+.v136-it i.ok{border-color:rgba(95,209,111,.55);color:#8fe09b}.v136-it i.nw{background:rgba(220,181,92,.14)}
+.v136-bal{position:absolute;z-index:6;max-width:58%;width:max-content;padding:7px 10px 8px;border-radius:12px;background:rgba(14,15,19,.94);border:1px solid rgba(240,207,122,.55);box-shadow:0 8px 22px rgba(0,0,0,.5);pointer-events:none;text-align:center}
+.v136-bal::after{content:'';position:absolute;left:var(--tail,50%);bottom:-7px;width:12px;height:12px;background:inherit;border-right:1px solid rgba(240,207,122,.55);border-bottom:1px solid rgba(240,207,122,.55);transform:translateX(-50%) rotate(45deg)}
+.v136-bal.dn::after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
+.v136-bal em{display:inline-block;font-style:normal;font:700 9.5px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:3px}
+.v136-bal span{display:block;font:600 clamp(12px,3.3vw,14px)/1.3 system-ui,sans-serif;color:#f6eedc}
+.v136-ring{position:absolute;z-index:5;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px var(--g);border-radius:3px;pointer-events:none}
+.v136-prog{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:2px 0 10px}.v136-prog i{display:block;height:100%;background:linear-gradient(90deg,#c99a3e,#f3d98c);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.v136-card{padding:12px 13px;border-radius:14px;border:1px solid rgba(220,181,92,.28);background:rgba(255,255,255,.03);margin-bottom:10px}
+.v136-card p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#e6dcc4}
+.v136-h{display:block;font-family:Cinzel,Georgia,serif;color:#f0cf7a;font-size:14.5px;margin-bottom:6px}
+.v136-ol{margin:0;padding-left:20px;color:#e6dcc4;font-size:14px;line-height:1.5}.v136-ol b{color:#f0cf7a}
+.v136-hook{margin-top:8px!important}.v136-end ul{margin:0;padding-left:18px;color:#e6dcc4;font-size:13.5px;line-height:1.5}
+.v136-mv{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.v136-san{font:800 20px/1 Georgia,serif;color:#f6eedc}
+.v136-mv em,.v136-q em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;color:#111;background:var(--g)}
+.v136-mv small{color:var(--mu);font-size:12px}
+.v136-ctl{display:flex;justify-content:center;gap:10px;margin:4px 0 10px}
+.v136-b{width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer}
+.v136-b.pl{width:64px;background:linear-gradient(180deg,#f3d98c,#c99a3e);color:#1a1408;border-color:transparent;font-weight:800}
+.v136-b:disabled{opacity:.35;cursor:default}
+.v136-list{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.v136-list::-webkit-scrollbar{display:none}
+.v136-list span{flex:none;padding:5px 9px;border-radius:9px;font-size:13px;color:#cfc5ae;background:rgba(255,255,255,.04);border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.v136-list span.on{color:#1a1408;background:#f0cf7a}
+.v136-q{font-size:17px;text-align:center;margin:6px 0 10px;color:var(--tx);font-weight:600}.v136-q small{display:block;font-size:13px;font-weight:400;color:var(--mu);margin-top:6px}
+.v136-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.v136-op{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:14px;text-align:left;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ .v136-bal{animation:v136pop .45s cubic-bezier(.2,.8,.25,1.15) both}
+ .v136-ring{animation:v136ring 1.2s ease-out both}
+ .v136-card{animation:v136up .4s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes v136pop{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes v136ring{0%{opacity:0;transform:scale(1.25)}30%{opacity:1;transform:scale(1)}100%{opacity:1}}
+@keyframes v136up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */
@@ -82354,6 +82392,186 @@ var V135=(function(){
 V23.coordIntro=V135.coordIntro;
 V23.coordGuide=V135.guide;
 V23.colorStart=V135.colorIntro;
+
+
+/* ======================= v136 · Aberturas: aula lance a lance para quem não sabe nada =======================
+   No Centro de Treino > Aberturas, cada abertura do repertório ganha uma aula guiada: o tabuleiro mostra a linha principal
+   lance a lance, um balão na peça que acabou de mexer diz o objetivo do lance e o painel explica em linguagem simples.
+   Dá para pausar, avançar, voltar, tocar em qualquer lance da lista e recomeçar. No fim, um teste de 5 perguntas:
+   3 "faça o lance" (aplicar) e 2 "por que este lance?" (entender). Com 4 acertos a aula fica marcada como aprendida. */
+var V136=(function(){
+ var V={L:{"italian": {"learn": "w", "hook": "Bispo em c4 mirando f7, o ponto mais fraco das Pretas.", "steps": [["c", "Peão no centro!", "O peão do rei avança duas casas e ocupa o centro. De quebra, abre caminho para o bispo e a dama saírem de casa.", [["e4", "d5", 2], ["e4", "f5", 2]]], ["c", "As Pretas também ocupam o centro", "As Pretas respondem do mesmo jeito. Os dois peões se encaram e nenhum dos dois consegue mais avançar.", []], ["a", "Cavalo sai e ataca e5", "Regra de ouro: tire os cavalos cedo. O cavalo vai para f3, uma ótima casa, e já ameaça capturar o peão de e5.", [["f3", "e5", 1]]], ["f", "Defende o peão de e5", "As Pretas tiram o cavalo e, no mesmo lance, protegem o peão de e5. Desenvolver defendendo é jogar bem.", [["c6", "e5", 0]]], ["a", "Bispo mira f7, o ponto fraco", "O bispo vai para c4 e aponta para f7. No começo, f7 só é defendido pelo rei: é o ponto mais fraco das Pretas. É por isso que a abertura se chama Italiana.", [["c4", "f7", 1]]], ["d", "O bispo preto mira f2", "As Pretas copiam a ideia: o bispo vai para c5 e aponta para f2, o ponto fraco das Brancas.", [["c5", "f2", 1]]], ["p", "Prepara d4 para mais tarde", "Um lance calmo de peão: c3 prepara d4, para ter dois peões no centro, e tira a casa d4 do cavalo preto.", [["c3", "d4", 3]]], ["a", "Cavalo sai e ataca e4", "O outro cavalo preto sai e pressiona o peão de e4. Mais uma peça fora de casa.", [["f6", "e4", 1]]], ["f", "Protege e4 com calma", "d3 defende o peão de e4 e abre o caminho do bispo de c1. É o jeito tranquilo da Italiana (\"Pianissimo\" quer dizer \"bem devagar\").", [["d3", "e4", 0]]], ["f", "Apoia e5 e abre o bispo", "As Pretas fazem o mesmo: d6 dá apoio ao peão de e5 e libera o bispo de c8.", [["d6", "e5", 0]]], ["r", "Roque: rei em segurança!", "O roque esconde o rei no canto, atrás dos peões, e traz a torre para o jogo, tudo num lance só. Faça o roque cedo, de preferência até o 10º lance.", []], ["r", "As Pretas também rocam", "Os dois reis estão protegidos. Centro ocupado, peças fora e rei seguro: os três objetivos da abertura estão cumpridos.", []], ["p", "Torre apoia o peão de e4", "A torre vai para e1, na mesma coluna do peão de e4, e o protege. Torres gostam de colunas centrais, onde a luta acontece.", [["e1", "e4", 0]]], ["p", "Prepara ...b5", "a6 prepara ...b5 para expulsar o bispo de c4 e dá ao bispo de c5 a casa a7 para recuar se for atacado.", [["a6", "b5", 3]]], ["p", "Impede ...b5 e ganha espaço", "a4 impede o ...b5 das Pretas e ganha espaço do lado da dama. Agora as Brancas podem preparar d4 com calma.", [["a4", "b5", 1]]]]}, "london": {"learn": "w", "hook": "O mesmo esquema contra quase tudo: d4, Bf4, e3, Cf3, c3 e Cbd2.", "steps": [["c", "Peão da dama no centro", "O peão da dama ocupa o centro. Ele já nasce protegido pela dama, por isso é um lance muito firme.", [["d4", "e5", 2], ["d4", "c5", 2]]], ["c", "As Pretas fecham o caminho", "As Pretas colocam um peão bem na frente e impedem que o peão branco avance.", []], ["d", "Bispo sai ANTES do e3", "O segredo do Sistema Londres: o bispo sai para f4 antes de jogar e3. Se o e3 viesse primeiro, este bispo ficaria preso atrás dos próprios peões.", [["f4", "c7", 3]]], ["d", "Cavalo na melhor casa", "O cavalo vai para f6, de onde controla e4 e d5 e ajuda a proteger o rei.", [["f6", "e4", 2]]], ["p", "Agora sim, e3", "Com o bispo já fora, e3 apoia o peão de d4 e abre o caminho do outro bispo, o de f1.", [["e3", "d4", 0]]], ["p", "As Pretas abrem o bispo de f8", "e6 apoia d5 e libera o bispo de f8. O preço: o bispo de c8 fica preso atrás dos peões.", [["e6", "d5", 0]]], ["d", "Cavalo protege d4", "O cavalo sai para f3, protege d4 e controla a casa e5, para onde pode pular mais tarde.", [["f3", "d4", 0], ["f3", "e5", 2]]], ["a", "Ataca o centro pela lateral", "c5 ataca o peão de d4. É a forma mais comum de as Pretas brigarem contra o Londres.", [["c5", "d4", 1]]], ["f", "Pirâmide de peões", "c3 apoia d4. Os peões c3, d4 e e3 formam uma pirâmide difícil de derrubar.", [["c3", "d4", 0]]], ["a", "Mais pressão em d4", "O cavalo preto sai e também mira d4. Agora são dois atacantes contra o centro.", [["c6", "d4", 1]]], ["d", "Cavalo sai por d2", "O cavalo sai por d2, e não por c3, onde ficaria na frente do peão. Daqui ele pode ir depois para f3 ou para e5.", []], ["a", "Oferece a troca de bispos", "O bispo preto se coloca de frente para o bispo de f4 e oferece a troca: quer eliminar a peça mais ativa das Brancas.", [["d6", "f4", 1]]], ["p", "Recua e mantém o bispo", "Em vez de trocar, o bispo recua para g3 e continua mirando as casas escuras. Se as Pretas trocarem em g3, a coluna h se abre para a torre branca.", [["g3", "d6", 3]]], ["r", "Rei preto em segurança", "As Pretas rocam: o rei vai para o canto, protegido.", []], ["d", "Último bispo mira o roque", "O bispo de f1 sai para d3 e aponta para h7, bem perto do rei preto. Com tudo fora, o próximo passo das Brancas é rocar.", [["d3", "h7", 1]]]]}, "caro": {"learn": "b", "hook": "...c6 prepara ...d5 sem prender o bispo de c8.", "steps": [["c", "As Brancas ocupam o centro", "As Brancas abrem com o peão do rei no centro. Agora é a sua vez: você joga com as Pretas.", []], ["p", "Prepara ...d5", "c6 parece tímido, mas prepara ...d5 com o peão protegido. E, diferente de ...e6, não prende o bispo de c8.", [["c6", "d5", 3]]], ["c", "As Brancas pegam o centro todo", "Dois peões brancos no centro: d4 e e4.", []], ["c", "Desafia o centro", "...d5 ataca o peão de e4. Como c6 protege d5, se as Brancas capturarem, as Pretas recapturam com peão.", [["d5", "e4", 1]]], ["f", "O cavalo defende e4", "As Brancas protegem o peão de e4 com o cavalo.", [["c3", "e4", 0]]], ["c", "Troca no centro", "As Pretas capturam em e4. O peão central das Brancas some e o jogo das Pretas se abre.", []], ["d", "O cavalo recaptura", "As Brancas retomam com o cavalo, que fica bem colocado no centro.", []], ["d", "O bispo sai ANTES do ...e6", "O grande trunfo da Caro-Kann: o bispo de c8 sai para f5 antes de ...e6 e ainda ataca o cavalo de e4.", [["f5", "e4", 1]]], ["a", "O cavalo foge e ataca o bispo", "O cavalo sai de e4 e, de g3, ataca o bispo de f5.", [["g3", "f5", 1]]], ["d", "O bispo recua sem perder a diagonal", "O bispo vai para g6 e continua na mesma diagonal, mirando o lado do rei branco.", []], ["a", "Ameaça prender o bispo", "h4 ameaça h5, empurrando o bispo de g6 sem dar casa boa para ele.", [["h4", "h5", 1]]], ["f", "Abre uma casa para o bispo", "h6 deixa a casa h7 livre: se vier h5, o bispo recua para lá e continua vivo.", [["g6", "h7", 3]]], ["d", "Mais uma peça branca sai", "O cavalo branco sai para f3 e mira a casa e5.", [["f3", "e5", 1]]], ["f", "Vigia a casa e5", "O cavalo preto vai para d7 e impede que o cavalo branco pule para e5.", [["d7", "e5", 0]]], ["a", "Expulsa o bispo", "h5 ataca o bispo de g6, que precisa sair.", [["h5", "g6", 1]]], ["d", "O bispo se esconde em h7", "O bispo recua para h7 e continua na diagonal, de olho em d3 e c2.", []], ["a", "Oferece a troca", "As Brancas colocam o bispo em d3 para trocar o bispo bom das Pretas.", [["d3", "h7", 1]]], ["p", "Troca a melhor peça de ataque", "As Pretas trocam o bispo pelo bispo de d3, que seria o melhor atacante contra o seu rei.", []], ["d", "A dama recaptura", "A dama branca retoma em d3.", []], ["p", "Só agora o ...e6", "Com o bispo de c8 já fora (e trocado), ...e6 libera o bispo de f8 sem prender ninguém. Próximos passos: ...Cgf6, desenvolver o bispo e rocar.", [["e6", "d5", 0]]]]}, "e5": {"learn": "b", "hook": "Responda ao centro com o centro e desenvolva rápido.", "steps": [["c", "As Brancas ocupam o centro", "As Brancas abrem com o peão do rei. Você joga com as Pretas.", []], ["c", "Responda ao centro com o centro", "O peão de e5 ocupa o centro e impede o peão branco de avançar.", [["e5", "d4", 2], ["e5", "f4", 2]]], ["a", "O cavalo ataca e5", "O cavalo branco sai e ameaça capturar o peão de e5.", [["f3", "e5", 1]]], ["f", "Defende e5", "O cavalo preto sai e, ao mesmo tempo, protege o peão de e5.", [["c6", "e5", 0]]], ["a", "Espanhola: ataca o defensor", "O bispo ataca o cavalo que defende e5. Ainda não é uma ameaça real: as Pretas têm tempo para responder.", [["b5", "c6", 1]]], ["p", "Pergunta ao bispo", "a6 ataca o bispo e obriga as Brancas a decidir: trocar em c6 ou recuar.", [["a6", "b5", 1]]], ["d", "O bispo recua e mantém a pressão", "O bispo vai para a4 e continua mirando o cavalo de c6.", [["a4", "c6", 3]]], ["a", "Desenvolve e ataca e4", "O cavalo de g8 sai para f6 e pressiona o peão de e4.", [["f6", "e4", 1]]], ["r", "As Brancas rocam", "As Brancas colocam o rei em segurança antes de qualquer luta.", []], ["d", "Bispo sai, prepara o roque", "O bispo vai para e7: abre caminho para o roque e protege o lado do rei.", []], ["f", "Torre protege e4", "A torre branca vai para e1 e defende o peão de e4.", [["e1", "e4", 0]]], ["a", "Expulsa o bispo", "Agora ...b5 tira o bispo da diagonal que pressiona o cavalo de c6.", [["b5", "a4", 1]]], ["d", "O bispo vai mirar f7", "O bispo recua para b3 e passa a mirar f7, perto do rei preto.", [["b3", "f7", 1]]], ["f", "Apoia e5 e abre o bispo", "d6 apoia o peão de e5 e libera o bispo de c8.", [["d6", "e5", 0]]], ["p", "As Brancas preparam d4", "c3 prepara d4 e dá ao bispo a casa c2 para recuar.", [["c3", "d4", 3]]], ["r", "Rei preto em segurança", "As Pretas rocam. Centro, peças fora e rei seguro: abertura cumprida.", []], ["p", "Tira g4 do bispo e do cavalo", "h3 impede ...Bg4 e ...Cg4. Plano típico das Pretas agora: ...Ca5 para trocar o bispo de b3 e ...c5 para ganhar espaço.", [["h3", "g4", 1]]]]}, "qgd": {"learn": "b", "hook": "...d5 e ...e6 formam um centro sólido; depois é preciso libertar o bispo de c8.", "steps": [["c", "As Brancas ocupam o centro", "As Brancas abrem com o peão da dama. Você joga com as Pretas.", []], ["c", "Peão em frente: centro bloqueado", "...d5 coloca um peão bem na frente do peão branco e ocupa o centro.", [["d5", "e4", 2], ["d5", "c4", 2]]], ["a", "Gambito da Dama: oferece um peão", "As Brancas oferecem o peão de c4 para tirar o peão de d5 do centro. \"Gambito\" é oferecer material por uma vantagem.", [["c4", "d5", 1]]], ["f", "Recusa e segura o centro", "...e6 protege d5. Em vez de pegar o peão, as Pretas mantêm o centro firme; por isso o nome \"Recusado\".", [["e6", "d5", 0]]], ["a", "Mais pressão em d5", "O cavalo branco sai e também ataca d5.", [["c3", "d5", 1]]], ["f", "Mais defesa em d5", "O cavalo preto sai para f6 e reforça a defesa de d5. Desenvolver defendendo.", [["f6", "d5", 0]]], ["a", "Crava o cavalo", "O bispo de g5 \"crava\" o cavalo de f6: se o cavalo sair, quem fica exposta é a dama de d8.", [["g5", "d8", 1]]], ["f", "Desfaz a cravada", "O bispo vai para e7, fica entre o cavalo e a dama, e a cravada deixa de assustar. Também prepara o roque.", []], ["d", "Abre o bispo de f1", "e3 apoia d4 e libera o outro bispo branco.", [["e3", "d4", 0]]], ["r", "Rei preto em segurança", "As Pretas rocam cedo, antes de a luta começar.", []], ["d", "Cavalo branco sai", "O cavalo de g1 sai para f3 e controla e5.", [["f3", "e5", 2]]], ["p", "Pergunta ao bispo", "h6 ataca o bispo de g5: ele precisa decidir se troca ou recua.", [["h6", "g5", 1]]], ["p", "Mantém a cravada", "O bispo recua para h4 e continua na mesma diagonal.", []], ["p", "Liberta o bispo de c8", "O bispo de c8 ficou preso atrás do peão de e6. Com ...b6, ele vai para b7, de onde mira o centro e o rei branco.", [["c8", "b7", 3]]]]}, "kid": {"learn": "b", "hook": "As Pretas deixam as Brancas montar o centro e atacam esse centro depois.", "steps": [["c", "As Brancas ocupam o centro", "As Brancas abrem com o peão da dama. Você joga com as Pretas.", []], ["c", "Controla o centro de longe", "As Pretas não colocam peão no centro: o cavalo controla e4 e d5 de longe. É uma abertura de contra-ataque.", [["f6", "e4", 2], ["f6", "d5", 2]]], ["c", "Mais espaço para as Brancas", "c4 ganha espaço e ajuda a controlar d5.", [["c4", "d5", 2]]], ["p", "Prepara o fianqueto", "g6 abre a casa g7 para o bispo. \"Fianqueto\" é colocar o bispo na grande diagonal, ao lado do roque.", [["f8", "g7", 3]]], ["d", "Mais uma peça branca", "O cavalo branco sai e prepara e4.", [["c3", "e4", 2]]], ["d", "Bispo na grande diagonal", "O bispo vai para g7 e passa a mirar o centro (d4) e o lado da dama das Brancas.", [["g7", "d4", 2]]], ["c", "Um centro enorme", "As Brancas colocam três peões no centro: c4, d4 e e4. As Pretas deixam, para atacar esse centro depois.", []], ["f", "Segura e5 para depois", "d6 controla e5 e prepara ...e5, o lance que vai atacar o centro branco.", [["d6", "e5", 3]]], ["d", "O cavalo branco sai", "O cavalo de g1 vai para f3 e protege d4.", [["f3", "d4", 0]]], ["r", "Roque rápido", "As Pretas rocam cedo: rei seguro antes da luta.", []], ["d", "Prepara o roque branco", "O bispo vai para e2 e abre caminho para o roque.", []], ["a", "Agora sim: ataca o centro", "...e5 ataca o peão de d4. É o momento de as Pretas brigarem pelo centro.", [["e5", "d4", 1]]], ["r", "As Brancas rocam", "O rei branco também vai para a segurança.", []], ["a", "Mais pressão em d4", "O cavalo de b8 sai para c6 e também ataca d4.", [["c6", "d4", 1]]], ["p", "As Brancas fecham o centro", "d5 empurra o peão, fecha o centro e ataca o cavalo de c6.", [["d5", "c6", 1]]], ["p", "O cavalo vai para o ataque", "O cavalo vai para e7 e depois para g6 ou f5. Com o centro fechado, as Pretas atacam o rei com ...f5; as Brancas atacam do outro lado com c5.", [["e7", "g6", 3], ["f7", "f5", 3]]]]}}};
+ V.G={c:['Centro','#5aa9e6'],d:['Desenvolver peça','#57c27a'],r:['Rei seguro','#e0b13a'],a:['Ataque','#e5675d'],f:['Defesa','#4fc1b5'],p:['Plano','#b58be8']};
+ V.d=function(){var d=Profile.d;if(!d.v136)d.v136={};return d.v136;};
+ V.sq=function(n){return Engine.nameSq(n);};
+ V.rep=function(id){return Content.rep(id);};
+ V.ucis=function(id){return V.rep(id).lines[0].ucis;};
+ /* posições e lances (SAN em português) da linha */
+ V.START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+ V.build=function(id){var u=V.ucis(id),p=Engine.posFromFEN(V.START),fens=[V.START],san=[];
+  for(var i=0;i<u.length;i++){var m=Engine.uciToMove(p,u[i]);san.push((p.turn===1?p.full+'. ':(i===0?p.full+'... ':''))+Engine.moveToSAN(p,m));Engine.makeMove(p,m);fens.push(Engine.toFEN(p));}
+  return {u:u,fens:fens,san:san};};
+ V.calm=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+
+ /* ---------- balão sobre a peça ---------- */
+ V.bubble=function(sqName,text,goal,flip,avoid){
+  var bd=UiJs.root.querySelector('.bcol .board');if(!bd)return;
+  var old=bd.querySelector('.v136-bal');if(old)old.remove();
+  var oldR=bd.querySelector('.v136-ring');if(oldR)oldR.remove();
+  if(!text)return;
+  var vis=function(n){var s=V.sq(n),f=s&7,r=s>>3;return [flip?7-f:f,flip?r:7-r];};
+  var p=vis(sqName),col=p[0],row=p[1],g=V.G[goal]||V.G.p;
+  var b=document.createElement('div');b.className='v136-bal';
+  b.innerHTML='<em style="--g:'+g[1]+'">'+g[0]+'</em><span>'+text+'</span>';
+  b.style.visibility='hidden';bd.appendChild(b);
+  var W=bd.clientWidth||1,H=bd.clientHeight||1,bw=b.offsetWidth/W*100,bh=b.offsetHeight/H*100,gap=2.2;
+  /* escolhe acima ou abaixo da peça e um leve deslocamento lateral, cobrindo o mínimo das casas das setas */
+  var av=(avoid||[]).map(vis).filter(function(q){return !(q[0]===col&&q[1]===row);});
+  var cx=(col+0.5)*12.5,best=null;
+  [['up',row*12.5-gap-bh],['dn',(row+1)*12.5+gap]].forEach(function(v){
+   if(v[1]<0.5||v[1]+bh>99.5)return;
+   [0,-22,22,-34,34].forEach(function(dx){
+    var left=Math.max(1,Math.min(99-bw,cx-bw/2+dx)),top=v[1];
+    var tail=cx-left;if(tail<10*bw/100+3||tail>bw-10*bw/100-3)return;
+    var hit=0;av.forEach(function(q){var x0=q[0]*12.5,y0=q[1]*12.5;if(x0<left+bw&&x0+12.5>left&&y0<top+bh&&y0+12.5>top)hit++;});
+    var sc=hit*100+Math.abs(dx)*0.6+(v[0]==='dn'?3:0);
+    if(!best||sc<best.sc)best={sc:sc,left:left,top:top,dir:v[0],tail:tail};
+   });
+  });
+  if(!best){best={left:Math.max(1,Math.min(99-bw,cx-bw/2)),top:row>2?row*12.5-gap-bh:(row+1)*12.5+gap,dir:row>2?'up':'dn'};best.tail=cx-best.left;}
+  b.style.left=best.left+'%';b.style.top=best.top+'%';b.style.setProperty('--tail',(best.tail/bw*100)+'%');
+  if(best.dir==='dn')b.classList.add('dn');
+  b.style.visibility='';
+  var ring=document.createElement('div');ring.className='v136-ring';ring.style.left=(col*12.5)+'%';ring.style.top=(row*12.5)+'%';ring.style.setProperty('--g',g[1]);bd.appendChild(ring);
+ };
+
+ /* ---------- aula ---------- */
+ V.lesson=function(id,startAt){
+  StudyClock.set('estudo');
+  var L=V.L[id],x=V.rep(id),B=V.build(id),flip=L.learn==='b',st={i:startAt||0,play:false,T:null};
+  UiJs.boardPage('Aula · '+x.name.replace(/^(Brancas|Contra 1\.(e4|d4)): /,''),Pages.openings);
+  var b=UiJs.board;b.flip=flip;b.legal=null;b.onMove=null;b.onSquare=null;b.check=-1;b.blind=false;
+  function stop(){st.play=false;clearTimeout(st.T);}
+  function go(i){st.i=Math.max(0,Math.min(B.u.length,i));show();}
+  function dwell(){var s=L.steps[st.i-1];return s?Math.max(4200,2600+s[2].length*42):4800;}
+  function sched(){clearTimeout(st.T);if(!st.play)return;if(st.i>=B.u.length){st.play=false;draw();return;}
+   st.T=setTimeout(function(){if(UiJs.board!==b){stop();return;}go(st.i+1);sched();},st.i===0?2200:dwell());}
+  function show(){
+   b.fen=B.fens[st.i];b.arrows=[];b.marks=[];
+   if(st.i>0){var u=B.u[st.i-1];b.last=[V.sq(u.substr(0,2)),V.sq(u.substr(2,2))];
+    L.steps[st.i-1][3].forEach(function(a){b.arrows.push([V.sq(a[0]),V.sq(a[1]),a[2]]);});}
+   else{b.last=null;b.marks=[[V.sq('d4'),2],[V.sq('e4'),2],[V.sq('d5'),2],[V.sq('e5'),2]];}
+   b.draw();draw();
+   if(st.i>0){var s=L.steps[st.i-1];var mv=B.u[st.i-1];var to=mv.substr(2,2);
+    if(mv==='e1g1')to='g1';if(mv==='e8g8')to='g8';
+    var av=[];s[3].forEach(function(a){av.push(a[0],a[1]);});V.bubble(to,s[1],s[0],flip,av);}
+   else V.bubble(null);
+  }
+  function draw(){
+   UiJs.panel(true);
+   var who=flip?'Pretas':'Brancas';
+   UiJs.bars(st.i===0?'Antes de começar':'Lance '+st.i+' de '+B.u.length,'Você aprende com as '+who,false,true);
+   var p=UiJs.el('div','v136-prog',UiJs.cur);p.innerHTML='<i style="width:'+(st.i*100/B.u.length)+'%"></i>';
+   var c=UiJs.el('div','v136-card',UiJs.cur);
+   if(st.i===0){
+    c.innerHTML='<b class="v136-h">Os 3 objetivos de toda abertura</b><ol class="v136-ol"><li><b>Centro</b>: ocupar ou controlar as 4 casas do meio (marcadas no tabuleiro).</li><li><b>Desenvolver</b>: tirar cavalos e bispos de casa, sem mexer a mesma peça duas vezes.</li><li><b>Rei seguro</b>: fazer o roque cedo.</li></ol><p class="v136-hook"><b>Nesta aula:</b> '+L.hook+'</p><p class="muted small">Você joga com as <b>'+who+'</b>. O balão na peça mostra o objetivo de cada lance; aqui embaixo vem a explicação completa.</p>';
+   }else{
+    var s=L.steps[st.i-1],g=V.G[s[0]]||V.G.p,mine=(st.i%2===1)!==flip;
+    c.innerHTML='<div class="v136-mv"><span class="v136-san">'+B.san[st.i-1]+'</span><em style="--g:'+g[1]+'">'+g[0]+'</em><small>'+(mine?'lance seu ('+who+')':'lance do adversário')+'</small></div><p>'+s[2]+'</p>';
+    if(st.i>=B.u.length){var e=UiJs.el('div','v136-card v136-end',UiJs.cur);
+     e.innerHTML='<b class="v136-h">Ideias para levar para o jogo</b><ul>'+x.ideas.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';}
+   }
+   var ctl=UiJs.el('div','v136-ctl',UiJs.cur);
+   var bt=function(lbl,cls,fn,dis,aria){var k=document.createElement('button');k.className='v136-b '+cls;k.innerHTML=lbl;k.setAttribute('aria-label',aria);if(dis)k.disabled=true;k.onclick=fn;ctl.appendChild(k);};
+   bt('⏮','',function(){stop();go(0);},st.i===0,'Recomeçar');
+   bt('◀','',function(){stop();go(st.i-1);},st.i===0,'Voltar um lance');
+   bt(st.play?'❚❚':'▶','pl',function(){if(st.play){stop();draw();}else{if(st.i>=B.u.length)go(0);st.play=true;draw();sched();}},false,st.play?'Pausar':'Reproduzir');
+   bt('▶▶','',function(){stop();go(st.i+1);},st.i>=B.u.length,'Avançar um lance');
+   var ls=UiJs.el('div','v136-list',UiJs.cur);
+   ls.innerHTML=B.san.map(function(t,k){return '<span class="'+(k===st.i-1?'on':'')+'" data-k="'+(k+1)+'">'+t+'</span>';}).join('');
+   ls.onclick=function(e){var t=e.target.closest('span');if(!t)return;stop();go(+t.getAttribute('data-k'));};
+   var on=ls.querySelector('.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}
+   if(st.i>=B.u.length)UiJs.btns([['Fazer o teste (5 perguntas)',function(){stop();V.quiz(id);},'pri'],['Ver de novo',function(){go(0);}]]);
+   else UiJs.btns([['Pular para o teste',function(){stop();V.quiz(id);}]]);
+  }
+  show();
+ };
+
+ /* ---------- teste ---------- */
+ V.quiz=function(id){
+  StudyClock.set('estudo');
+  var L=V.L[id],x=V.rep(id),B=V.build(id),flip=L.learn==='b',mineIdx=[];
+  for(var i=0;i<B.u.length;i++)if((i%2===0)!==flip)mineIdx.push(i);
+  /* 3 lances para fazer (do meio para o fim da linha) + 2 "por quê" (de lances do aprendiz) */
+  var shuf=function(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;};
+  var pool=mineIdx.filter(function(k){return k>=1;}),play=shuf(pool).slice(0,3).sort(function(a,b){return a-b;});
+  var rest=mineIdx.filter(function(k){return play.indexOf(k)<0;}),why=shuf(rest.length>=2?rest:mineIdx).slice(0,2);
+  var Q=play.map(function(k){return {t:'play',k:k};}).concat(why.map(function(k){return {t:'why',k:k};}));
+  var st={q:0,ok:0,ans:null};
+  UiJs.boardPage('Teste · '+x.name.replace(/^(Brancas|Contra 1\.(e4|d4)): /,''),Pages.openings);
+  var b=UiJs.board;b.flip=flip;b.check=-1;b.blind=false;
+  function others(k){var all=[];for(var id2 in V.L){V.L[id2].steps.forEach(function(s,j){if(!(id2===id&&j===k))all.push(s[1]);});}
+   var me=L.steps[k][1];return shuf(all.filter(function(t){return t!==me;})).slice(0,2);}
+  function draw(){
+   V.bubble(null);var bd=UiJs.root.querySelector('.bcol .board .v136-ring');if(bd)bd.remove();
+   UiJs.panel();
+   if(st.q>=Q.length){
+    b.legal=null;b.onMove=null;b.arrows=[];b.marks=[];b.draw();
+    var d=V.d(),pass=st.ok>=4,prev=d[id]||{};d[id]={best:Math.max(prev.best||0,st.ok),pass:!!(prev.pass||pass),t:Date.now()};Profile.save();
+    UiJs.bars('Resultado','',false,false);
+    UiJs.p(st.ok+' de '+Q.length+' acertos',pass?'big gold':'big');
+    UiJs.p(pass?'Você entendeu a '+x.name.replace(/^(Brancas|Contra 1\.(e4|d4)): /,'')+'! Agora jogue para fixar: as ideias só viram hábito com prática.':'Quase lá. Reveja a aula prestando atenção no balão de cada lance seu e tente de novo.',pass?'good':'muted');
+    var r=Profile.d.rep,slot=x.side===1?'w':(x.lines[0].ucis[0]==='e2e4'?'b1':'b2'),mine=r&&r[slot]===id;
+    var bt=[];
+    if(pass)bt.push(['Treinar as linhas desta abertura',function(){if(!mine){r[slot]=id;Profile.save();UiJs.toast('Adicionada ao seu repertório.');}
+      Drills.run(x.name,x.lines.map(function(_,i){return Study.repTask(x,i);}),{back:Pages.openings});},'pri']);
+    bt.push(['Ver a aula de novo',function(){V.lesson(id);},pass?'':'pri'],['Refazer o teste',function(){V.quiz(id);}],['Voltar às aberturas',Pages.openings]);
+    UiJs.btns(bt);
+    return;
+   }
+   var q=Q[st.q],k=q.k,s=L.steps[k];
+   UiJs.bars('Pergunta '+(st.q+1)+' de '+Q.length,'Acertos: '+st.ok,false,true);
+   if(q.t==='play'){
+    b.fen=B.fens[k];b.arrows=[];b.marks=[];b.last=k>0?[V.sq(B.u[k-1].substr(0,2)),V.sq(B.u[k-1].substr(2,2))]:null;
+    var p=Engine.posFromFEN(b.fen);b.legal=Engine.legalMoves(p).map(function(m){return Engine.moveToUCI(m);});
+    b.onMove=st.ans?null:function(u4){var u=b.legal.filter(function(z){return z.substr(0,4)===u4;})[0];if(!u)return;
+     var right=u===B.u[k];if(right)st.ok++;st.ans={right:right,u:u};
+     b.fen=B.fens[k+1];b.legal=null;b.onMove=null;b.arrows=[[V.sq(B.u[k].substr(0,2)),V.sq(B.u[k].substr(2,2)),right?0:3]];
+     if(!right){var p2=Engine.posFromFEN(B.fens[k]);var m2=Engine.uciToMove(p2,u);b.marks=[[V.sq(u.substr(2,2)),1]];}
+     b.draw();draw();};
+    b.draw();
+    var g=V.G[s[0]]||V.G.p;
+    UiJs.html('<div class="v136-q">Sua vez! Faça o lance que esta abertura pede.<small>Dica: o objetivo é <em style="--g:'+g[1]+'">'+g[0]+'</em></small></div>');
+    if(st.ans){UiJs.p((st.ans.right?'Certo! ':'O lance da abertura era '+B.san[k].replace(/^\d+\.(\.\.)?\s*/,'')+'. ')+s[2],st.ans.right?'good':'bad');
+     UiJs.btns([[st.q+1<Q.length?'Próxima':'Ver resultado',function(){st.q++;st.ans=null;draw();},'pri']]);}
+   }else{
+    b.fen=B.fens[k+1];b.legal=null;b.onMove=null;b.marks=[];b.last=[V.sq(B.u[k].substr(0,2)),V.sq(B.u[k].substr(2,2))];
+    b.arrows=s[3].map(function(a){return [V.sq(a[0]),V.sq(a[1]),a[2]];});b.draw();
+    UiJs.html('<div class="v136-q">Por que '+B.san[k].replace(/^\d+\.(\.\.)?\s*/,'')+'?<small>Escolha o objetivo deste lance.</small></div>');
+    if(!st.opts)st.opts=shuf([s[1]].concat(others(k)));
+    if(st.ans){UiJs.p((st.ans.right?'Isso! ':'Não. A ideia é: '+s[1]+'. ')+s[2],st.ans.right?'good':'bad');
+     UiJs.btns([[st.q+1<Q.length?'Próxima':'Ver resultado',function(){st.q++;st.ans=null;st.opts=null;draw();},'pri']]);}
+    else{var o=UiJs.el('div','v136-opts',UiJs.cur);st.opts.forEach(function(t){var k2=document.createElement('button');k2.className='v136-op';k2.textContent=t;k2.onclick=function(){var right=t===s[1];if(right)st.ok++;st.ans={right:right};draw();};o.appendChild(k2);});}
+   }
+  }
+  draw();
+ };
+
+ /* ---------- entrada na página de Aberturas ---------- */
+ V.entry=function(){
+  var cur=UiJs.cur;if(!cur||cur.querySelector('.v136-sec'))return;
+  var sec=document.createElement('div');sec.className='v136-sec';
+  var d=V.d(),reps=Content.reps();
+  sec.innerHTML='<div class="v136-sh"><b>Aprenda lance a lance</b><span>Aulas guiadas para quem está começando: veja cada lance, entenda o porquê e faça o teste.</span></div>'+
+   reps.map(function(x){var r=d[x.id],nm=x.name.replace(/^(Brancas|Contra 1\.(e4|d4)): /,''),side=x.side===1?'Brancas':(x.lines[0].ucis[0]==='e2e4'?'Pretas · contra 1.e4':'Pretas · contra 1.d4');
+    var tag=r&&r.pass?'<i class="ok">✓ aprendida · '+r.best+'/5</i>':(r?'<i>teste '+r.best+'/5</i>':'<i class="nw">aula</i>');
+    return '<button class="v136-it" data-id="'+x.id+'"><span><b>'+nm+'</b><small>'+side+' · '+V.L[x.id].steps.length+' lances</small></span>'+tag+'</button>';}).join('');
+  var first=cur.querySelector('p');if(first&&first.nextSibling)cur.insertBefore(sec,first.nextSibling);else cur.insertBefore(sec,cur.firstChild);
+  sec.onclick=function(e){var t=e.target.closest('.v136-it');if(t)V.lesson(t.getAttribute('data-id'));};
+ };
+ return V;
+})();
+(function(){var o=Pages.openings;Pages.openings=function(){var r=o.apply(this,arguments);try{V136.entry();}catch(e){if(window.console)console.error(e);}return r;};})();
 
 Main.main();
 })(typeof exports != "undefined" ? exports : typeof window != "undefined" ? window : typeof self != "undefined" ? self : this, typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : this);

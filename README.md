@@ -5,6 +5,15 @@
 Treinador de xadrez em português: jogue contra o Aprendiz, resolva mais de 17 mil problemas reais e acompanhe como você pensa.
 Roda no navegador (celular e computador), pode ser instalado como aplicativo e funciona sem internet depois da primeira visita.
 
+## v136 · Aberturas: aula lance a lance para quem está começando
+
+- Centro de Treino > Aberturas ganha "Aprenda lance a lance": uma aula guiada para cada abertura do repertório (Italiana, Sistema Londres, Caro-Kann, Jogo Aberto, Gambito da Dama Recusado e Índia do Rei), com a linha principal inteira.
+- Antes do 1º lance, os 3 objetivos de toda abertura (centro, desenvolver, rei seguro) com o centro marcado no tabuleiro.
+- A cada lance: balão na peça que mexeu com o objetivo (Centro, Desenvolver peça, Rei seguro, Ataque, Defesa ou Plano), setas das ideias e explicação completa em linguagem simples. O balão escolhe o lado que menos cobre as setas.
+- Controles: recomeçar, voltar, reproduzir/pausar (tempo de leitura conforme o texto) e avançar; lista de lances para pular direto. Aberturas de Pretas são vistas do lado das Pretas.
+- Teste de 5 perguntas: 3 "faça o lance" no tabuleiro e 2 "por que este lance?". Com 4 acertos, a aula fica marcada como aprendida e libera "Treinar as linhas desta abertura" (entra no repertório).
+- Textos das aulas em fonte/tools/lessons136.py (conferidos lance a lance com python-chess).
+
 ## v135 · Treino de visão pensado para o aprendiz
 
 - Coordenadas: antes do treino, um tabuleiro com o nome de todas as casas, visto de Brancas ou de Pretas (troca com giro animado), "você joga daqui" na borda e cinco dicas para se localizar (letra primeiro, canto da a1, sentido dos números, âncoras do rei e da dama, centro).
