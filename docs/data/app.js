@@ -26286,7 +26286,7 @@ Mestre.placementResult=function(res){
 
 /* Gancho de tela, preservando o roteamento e lógica já existentes. */
 var _mOldMenu=UiJs.menu;
-UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 29.11.2026');v.setAttribute('aria-label','Versão de 29 de novembro de 2026');}};
+UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 30.11.2026');v.setAttribute('aria-label','Versão de 30 de novembro de 2026');}};
 var _mOldTraining=App.training;
 App.training=function(){_mOldTraining();var g=UiJs.root.querySelector('.menu.hub .mgrid');if(g){UiJs.mitem(g,{t:'Laboratório de alto rendimento',d:'Desafios progressivos · cálculo profundo · biblioteca dos mestres',f:Mestre.hub,wide:true,hl:true,ico:'ct'});}};
 Mestre.training=function(){var base=Mestre.clamp(Profile.d.pzElo||1200,650,2650),seen=Profile.seenMap(),tasks=[];for(var i=0;i<18;i++){var rating=Mestre.clamp(base-180+i*65,500,2900),tags=i%4===0?["endgame"]:i%3===0?["long","veryLong"]:null,ps=Puzzles.pick(tags,rating-100,rating+120,1,seen,i%3===0?4:0);if(!ps.length)continue;var p=ps[0];seen.h[p.id]=true;tasks.push(Study.pzTask(p,i%3===0,i%4===0?"finais":i%3===0?"calculo":"tatica"));}Drills.run('Treino de alto rendimento',tasks,{back:App.training});};
@@ -37668,7 +37668,10 @@ var V138=(function(){
  var NM=['','peão','cavalo','bispo','torre','dama','rei'],FEM={4:1,5:1};
  V.d=function(){var d=Profile.d;if(!d.v138)d.v138={on:false};return d.v138;};
  V.g=function(){var g=App.G;return g&&g.coach&&g.over==null&&g.peek==null?g:null;};
- V.left=function(g){if(!g._rad)g._rad={left:V.MAX};return g._rad.left;};
+ /* por partida: 3 usos com o radar ligado; no 3º ele se desliga sozinho. Se o jogador religar, fica ligado até o fim da partida. */
+ V.st=function(g){if(!g._rad)g._rad={used:0,auto:false,free:false};return g._rad;};
+ V.left=function(g){var r=V.st(g);return r.free?Infinity:Math.max(0,V.MAX-r.used);};
+ V.isOn=function(g){var r=V.st(g);return V.d().on&&!r.auto;};
  V.calm=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
  V.bd=function(){return UiJs.root&&UiJs.root.querySelector('.bcol .board');};
  V.vis=function(s,flip){var f=s&7,r=s>>3;return [flip?7-f:f,flip?r:7-r];};
@@ -37683,12 +37686,15 @@ var V138=(function(){
   var host=document.querySelector('.bp .panel .col');if(!host)return;
   if(!old){old=document.createElement('div');old.className='v138-row';host.insertBefore(old,host.firstChild);}
   else if(old.parentNode!==host)host.insertBefore(old,host.firstChild);
-  var on=V.d().on,n=V.left(g);
+  var R=V.st(g),on=V.isOn(g),n=V.left(g);
   old.classList.toggle('on',on);
-  old.innerHTML='<button type="button" class="v138-sw" role="switch" aria-checked="'+on+'" aria-label="Radar"><i></i></button><b>📡 Radar</b>'+
-   '<span class="v138-lg" aria-hidden="true">'+['g2','g1','n','r1','r2'].map(function(k){return '<i style="--c:'+V.T[k][1]+'" title="'+V.T[k][0]+'"></i>';}).join('')+'</span>'+
-   '<small>'+(on?(V.S&&V.S.phase==='guess'?'palpite!':'×'+n):'toque numa peça')+'</small>';
-  old.querySelector('.v138-sw').onclick=function(){var d=V.d();d.on=!d.on;Profile.save();if(!d.on)V.off();V.row();
+  old.innerHTML='<button type="button" class="v138-sw" role="switch" aria-checked="'+on+'" aria-label="Radar"><i></i></button><b><span class="v138-ic">📡 </span>Radar</b>'+
+   '<span class="v138-lg" title="Verde = melhor lance · vermelho = pior lance"><em>melhor</em>'+['g2','g1','n','r1','r2'].map(function(k){return '<i style="--c:'+V.T[k][1]+'"></i>';}).join('')+'<em>pior</em></span>'+
+   '<small>'+(on?(V.S&&V.S.phase==='guess'?'palpite!':(R.free?'livre':'<span class="v138-lo">usos </span>'+R.used+'/'+V.MAX)):(R.auto?'<span class="v138-lo">usou </span>'+V.MAX+'/'+V.MAX:'<span class="v138-lo">desligado</span><span class="v138-sh">off</span>'))+'</small>';
+  old.setAttribute('aria-label','Radar: verde é o melhor lance, vermelho é o pior.'+(on?'':' Desligado.'));
+  old.querySelector('.v138-sw').onclick=function(){var d=V.d();
+   if(R.auto){R.auto=false;R.free=true;d.on=true;Profile.save();V.row();UiJs.toast('Radar ligado de novo até o fim da partida.');return;}
+   d.on=!d.on;Profile.save();if(!d.on)V.off();V.row();
    if(d.on)UiJs.toast('Radar ligado: toque numa peça sua.');};
   old.title='Melhor · Bom · Neutro · Imprecisão · Erro grave';
  };
@@ -37754,12 +37760,11 @@ var V138=(function(){
 
  /* ---------- fluxo ---------- */
  V.start=function(sq){
-  var g=V.g();if(!g||!V.d().on)return;
+  var g=V.g();if(!g||!V.isOn(g))return;
   var B=UiJs.board;if(!B||!B.legal||g.pos.turn!==g.human||g.busy||g.fbPending)return;
   var fn=Engine.sqName(sq),tg=B.legal.filter(function(u){return u.substr(0,2)===fn;});
   var seen={};tg=tg.filter(function(u){var k=u.substr(0,4);if(seen[k])return false;seen[k]=1;return true;});
   if(!tg.length)return;
-  if(V.left(g)<=0){V.panel('Sem cargas de radar nesta partida. Na próxima você recebe '+V.MAX+' de novo.','muted small');return;}
   var fen=Engine.toFEN(g.pos);
   V.S={from:sq,tg:tg,fen:fen,phase:'guess',res:null,map:{},wave:!V.calm(),fresh:true,arrowsSaved:B.arrows.slice()};
   B.onSquare=V.click;
@@ -37781,11 +37786,11 @@ var V138=(function(){
   /* conta como dica */
   if(g.rated){g.rated=false;g.unrated='Radar usado: esta partida não vale pontos.';try{App.saveCurrent();}catch(e){}}
   var m=S.map[S.guess],best=S.res[0],right=m&&(m.t==='g2'||(m.t==='g1'&&m.loss<=1.5));
-  g._rad.left=Math.max(0,g._rad.left-(right?0:1));
+  var R=V.st(g);R.used++;var last=!R.free&&R.used>=V.MAX;if(last)R.auto=true;
   var rk=S.res.indexOf(m)+1;
   V.paint();V.row();
   var t=V.T[m.t];
-  V.panel((right?'<b>Acertou!</b> A carga voltou. ':'Seu palpite: <b>'+rk+'º</b> de '+S.res.length+' ('+t[0].toLowerCase()+'). ')+'Toque numa casa para ver o porquê; toque de novo para jogar.',right?'good':'');
+  V.panel((right?'<b>Acertou!</b> ':'Seu palpite: <b>'+rk+'º</b> de '+S.res.length+' ('+t[0].toLowerCase()+'). ')+'Toque numa casa para ver o porquê; toque de novo para jogar.'+(last?' <br><span class="muted">Foi o '+V.MAX+'º uso: o radar desliga depois deste lance. Ligue de novo se quiser continuar aprendendo com ele.</span>':''),right?'good':'');
   V.explain(S.guess);
  };
  V.explain=function(u){
@@ -37819,7 +37824,7 @@ var V138=(function(){
    else if(S){var l=V138.layer();V138.paint();}
    V138.row();
    /* o jogo refaz board.onSel a cada desenho: embrulha de novo toda vez */
-   var B=UiJs.board;if(B&&g&&B.onSel&&!B.onSel._v138){var os=B.onSel,w=function(s){try{os(s);}catch(e){}if(V138.d().on&&V138.g())V138.start(s);};w._v138=1;B.onSel=w;}
+   var B=UiJs.board;if(B&&g&&B.onSel&&!B.onSel._v138){var os=B.onSel,w=function(s){try{os(s);}catch(e){}var gg=V138.g();if(gg&&V138.isOn(gg))V138.start(s);};w._v138=1;B.onSel=w;}
    if(S&&B&&V138.S===S)B.onSquare=V138.click;
   }catch(e){if(window.console)console.error(e);}
   return r;};

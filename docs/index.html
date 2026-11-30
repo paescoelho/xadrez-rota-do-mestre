@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v138</title>
+<title>Xadrez · Rota do Mestre — v139</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -2085,14 +2085,14 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 .v136-bal.lf::after{left:auto;right:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(-45deg)}
 .v136-bal.rt::after{left:-7px;bottom:auto;top:var(--tailY,50%);transform:translateY(-50%) rotate(135deg)}
 .v136-bal.up::after{left:var(--tail,50%)}
-.v138-row{display:flex;align-items:center;gap:9px;margin:2px 0 8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(220,181,92,.3);background:rgba(255,255,255,.03);font-size:13.5px}
+.v138-row{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;margin:2px 0 8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(220,181,92,.3);background:rgba(255,255,255,.03);font-size:13.5px}
 .v138-row b{color:#f0cf7a;white-space:nowrap;font-weight:700}
 .v138-row small{margin-left:auto;color:var(--mu);font-size:12px;white-space:nowrap}
 .v138-row.on small{color:#e8cf8e}
 .v138-sw{flex:none;width:40px;height:23px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:#3a3d44;position:relative;cursor:pointer;padding:0;transition:background .25s}
 .v138-sw i{position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#e9e3d4;transition:transform .25s cubic-bezier(.3,.7,.3,1.2)}
 .v138-row.on .v138-sw{background:#2f9c5a}.v138-row.on .v138-sw i{transform:translateX(17px)}
-.v138-lg{display:flex;gap:3px}.v138-lg i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.v138-lg{display:flex;align-items:center;gap:3px;min-width:0}.v138-lg i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}.v138-lg em{font-style:normal;font-size:11.5px;color:#cfc5ae;margin:0 2px;white-space:nowrap}.v138-row:not(.on) .v138-lg{opacity:.5}
 .v138-msg{margin:-2px 0 8px;font-size:13.5px}
 .v138{position:absolute;inset:0;z-index:5;pointer-events:none}
 .v138-sel{position:absolute;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px #f0cf7a;border-radius:3px}
@@ -2114,6 +2114,12 @@ button.genealogy-mini:hover .mini-icon,button.genealogy-mini:focus-visible .mini
 @keyframes v138pl{0%,100%{opacity:.95}50%{opacity:.62}}
 @keyframes v138nt{0%,100%{opacity:1}50%{opacity:.55}}
 .bt-daltonico .v138-sq.g2 i,.bt-daltonico .v138-sq.g1 i{background:#0072B2}.bt-daltonico .v138-sq.r1 i,.bt-daltonico .v138-sq.r2 i{background:#E69F00}
+.v138-row{container-type:inline-size}.v138-sh{display:none}
+@container (max-width:270px){
+ .v138-row .v138-ic,.v138-row .v138-lo{display:none}.v138-row .v138-sh{display:inline}
+ .v138-row .v138-sw{width:34px;height:20px}.v138-row .v138-sw i{width:14px;height:14px}.v138-row.on .v138-sw i{transform:translateX(14px)}
+ .v138-lg{gap:2px}.v138-lg i{width:8px;height:8px}.v138-lg em{font-size:10.5px;margin:0 1px}
+}
 /* treinador por voz: indisponível por enquanto */
 .v36-card,.v36-hb{display:none!important}
 /* com a nova linha, os temas do tabuleiro crescem quando há altura sobrando */
@@ -2553,7 +2559,7 @@ window.XHD=(function(){
 <script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=470d87677c"};
+ var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=7f3c11e021"};
  var c=navigator.connection||{},slow=!!(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''));
  var box=document.createElement('div');box.id='boot';box.innerHTML='<div class="bt">Rota do Mestre</div><div class="bb"><i></i></div><div class="bs">Preparando o tabuleiro…</div>';document.body.appendChild(box);
  var bar=box.querySelector('i'),msg=box.querySelector('.bs'),done=0,total=F.res.length+(slow?0:F.intro.length+1)+1;

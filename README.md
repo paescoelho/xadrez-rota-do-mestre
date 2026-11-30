@@ -5,6 +5,12 @@
 Treinador de xadrez em português: jogue contra o Aprendiz, resolva mais de 17 mil problemas reais e acompanhe como você pensa.
 Roda no navegador (celular e computador), pode ser instalado como aplicativo e funciona sem internet depois da primeira visita.
 
+## v139 · Radar: 3 usos e depois desliga; legenda melhor → pior
+
+- O radar acompanha 3 usos por partida (contador "usos 1/3"). No 3º uso ele avisa e se desliga sozinho; a preferência do jogador não é apagada. Se o jogador religar, o radar fica ligado ("livre") até o fim da partida, para quem quer continuar aprendendo com ele.
+- Legenda na mesma linha: "melhor" ■■■■■ "pior" (verde → vermelho), com versão compacta quando o painel é estreito (computador).
+- Versão: 30.11.2026.
+
 ## v138 · Radar do Mentor
 
 - No modo Mentor, uma linha só com o botão "📡 Radar", a legenda das cores e as cargas (×3 por partida).
