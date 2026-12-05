@@ -47,6 +47,10 @@ const PAL2={
 };
 const LUX={wg:['#fffdf3','#f2e4c3','#c9a56a'],wl:'#5a3d14',bg:['#5e4832','#1f1710','#050403'],bl:'#0b0906',bd:'#e6c16a'};
 const b64=x=>Buffer.from(x).toString('base64');
+/* v140: idiomas (pt-BR e espanhol). Motor pequeno embutido no <head>; dicionário à parte (data/es.json), baixado só em espanhol */
+const i18nJs=fs.readFileSync(__dirname+'/i18n.js','utf8');if(/<\/script/i.test(i18nJs))throw new Error('</script no i18n.js');
+const i18nDict=fs.readFileSync(__dirname+'/i18n_es.json','utf8');JSON.parse(i18nDict);
+const i18nTag='<script>'+i18nJs+'</script>';
 for(const c of ['w','b'])for(const p of ['K','Q','R','B','N','P'])css+=`.pc.${c}${p}{background-image:url("data:image/svg+xml;base64,${b64(shade(c+p,STD))}")}\n`;
 for(const th in PAL)for(const c of ['w','b'])for(const p of ['K','Q','R','B','N','P'])css+=`.bt-${th} .pc.${c}${p}{background-image:url("data:image/svg+xml;base64,${b64(shade(c+p,PAL[th]))}")}\n`;
 for(const c of ['w','b'])for(const p of ['K','Q','R','B','N','P'])css+=`.ps-lux .pc.${c}${p}{background-image:url("data:image/svg+xml;base64,${b64(shade(c+p,LUX))}")}\n`;
@@ -87,7 +91,7 @@ const sfTags='<script type="text/plain" id="res_sfjs">'+sfjs+'</script>\n<script
 const base=t;
 const lendasWebp=fs.readFileSync(__dirname+'/lendas-portraits.webp');
 const lendasUri='data:image/webp;base64,'+lendasWebp.toString('base64');
-function make(lite){let t=base;
+function make(lite){let t=base.replace('</head>',()=>'<script>window.XI18N_ES='+i18nDict.replace(/</g,'\\u003c')+';</script>'+i18nTag+'\n</head>');
 t=t.replace('FONTS_CSS',()=>fonts).replace('PIECES_CSS',()=>css).replace('MENU_BG',()=>'"data:image/jpeg;base64,'+bg+'"').replace('INTRO_FRAMES',()=>lite?'[]':JSON.stringify(frames)).replace('INTRO_AUDIO',()=>lite?'':aud).replace('INTRO_HDX16',()=>lite?'null':hdx16).replace('INTRO_HD16',()=>lite?'':hd16).replace('INTRO_HDX',()=>lite?'null':hdx).replace('INTRO_HD',()=>lite?'':hd).replace('INTRO_LITE',()=>lite?'true':'false').replace('RES_TAGS',()=>res+(lite?'':sfTags)).replace('APP_JS',()=>app.replace('url("data/lendas-portraits.webp")',()=> 'url("'+lendasUri+'")'));
 return t;}
 for(const [lite,name] of [[false,'xadrez-treinador.html'],[true,'xadrez-treinador-leve.html']]){const t=make(lite);fs.writeFileSync(__dirname+'/../out/'+name,t);console.log(name,(t.length/1e6).toFixed(2)+'MB');}
@@ -130,11 +134,13 @@ put('introhdx16.json',Buffer.from(hdx16,'utf8'));
 put('historia.mp3',histau);
 put('apoio.mp3',apoioau);
 put('lichess.mp3',lichau);
+put('es.json',Buffer.from(i18nDict,'utf8'));
 const U=n=>'data/'+n+'?v='+files[n];
 const loader=`<script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F=${JSON.stringify({res:[['res_content',U('content.json')],['res_lpuzzles',U('lpuzzles.txt')],['res_openings',U('openings.txt')],['res_explorer',U('explorer.txt')],['res_models',U('models.txt')],['res_sfjs',U('sf.js')]],intro:[['introfr',U('introfr.json')],['introau',U('introau.txt')],['introhdx',U('introhdx.json')]],hd:U('intro_hd.bin'),hd16:U('intro_hd16.bin'),hdx16:U('introhdx16.json'),histau:U('historia.mp3'),apoioau:U('apoio.mp3'),lichau:U('lichess.mp3'),wasm:U('sf.wasm'),app:U('app.js')})};
+ var F=${JSON.stringify({res:[['res_content',U('content.json')],['res_lpuzzles',U('lpuzzles.txt')],['res_openings',U('openings.txt')],['res_explorer',U('explorer.txt')],['res_models',U('models.txt')],['res_sfjs',U('sf.js')]],intro:[['introfr',U('introfr.json')],['introau',U('introau.txt')],['introhdx',U('introhdx.json')]],hd:U('intro_hd.bin'),hd16:U('intro_hd16.bin'),hdx16:U('introhdx16.json'),histau:U('historia.mp3'),apoioau:U('apoio.mp3'),lichau:U('lichess.mp3'),wasm:U('sf.wasm'),app:U('app.js'),es:U('es.json')})};
+ window.XI18N_URL=new URL(F.es,location.href).href;
  var c=navigator.connection||{},slow=!!(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''));
  var box=document.createElement('div');box.id='boot';box.innerHTML='<div class="bt">Rota do Mestre</div><div class="bb"><i></i></div><div class="bs">Preparando o tabuleiro…</div>';document.body.appendChild(box);
  var bar=box.querySelector('i'),msg=box.querySelector('.bs'),done=0,total=F.res.length+(slow?0:F.intro.length+1)+1;
@@ -149,6 +155,7 @@ const loader=`<script>
   var wide=(window.innerWidth||1)/Math.max(1,window.innerHeight||1)>1.15;
   if(wide)jobs.push(txt(F.hdx16).then(function(t){tag('introhdx16',t,'application/json');}).catch(function(){}));
   jobs.push(fetch(wide?F.hd16:F.hd).then(function(r){return r.ok?r.arrayBuffer():null;}).then(function(b){if(b){if(wide)window.XHDBUF16=new Uint8Array(b);else window.XHDBUF=new Uint8Array(b);}step();}).catch(function(){tag(wide?'introhdx16':'introhdx','null','application/json');step();}));}
+ if(window.RDMI18N&&RDMI18N.lang==='es')jobs.push(RDMI18N.load().catch(function(){}));
  Promise.all(jobs).then(function(){return txt(F.app);}).then(function(code){
   msg.textContent='Abrindo…';var s=document.createElement('script');s.id='appjs';s.textContent=code;document.body.appendChild(s);
   setTimeout(function(){box.remove();},300);
@@ -161,7 +168,7 @@ const head=`<link rel="manifest" href="manifest.webmanifest"><meta name="theme-c
 <style>#boot{position:fixed;inset:0;z-index:99;background:#050606;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f3d98c;font-family:Georgia,serif}#boot .bt{font-size:26px;letter-spacing:2px}#boot .bb{width:min(70vw,320px);height:6px;border-radius:4px;background:#262c35;overflow:hidden}#boot .bb i{display:block;width:0;height:100%;background:linear-gradient(90deg,#b8852f,#f3d98c);transition:width .25s}#boot .bs{font:13px system-ui,sans-serif;color:#98a1ab}</style>`;
 let idx=base.replace('FONTS_CSS',()=>fonts).replace('PIECES_CSS',()=>css).replace('MENU_BG',()=>'"data:image/jpeg;base64,'+bg+'"')
  .replace('INTRO_FRAMES',()=>'[]').replace('INTRO_AUDIO',()=>'').replace('INTRO_HDX16',()=>'null').replace('INTRO_HD16',()=>'').replace('INTRO_HDX',()=>'null').replace('INTRO_HD',()=>'').replace('INTRO_LITE',()=>'false')
- .replace('RES_TAGS',()=>'').replace(/<script id="appjs">\s*APP_JS\s*<\/script>/,()=>loader).replace('</head>',()=>head+'\n</head>');
+ .replace('RES_TAGS',()=>'').replace(/<script id="appjs">\s*APP_JS\s*<\/script>/,()=>loader).replace('</head>',()=>head+i18nTag+'\n</head>');
 if(idx.indexOf('APP_JS')>=0)throw new Error('APP_JS sobrou no index');
 fs.writeFileSync(S+'/index.html',idx);
 for(const f of fs.readdirSync(__dirname+'/icons'))fs.copyFileSync(__dirname+'/icons/'+f,S+'/icons/'+f);

@@ -617,6 +617,12 @@ pelo próprio vídeo desfocado. No celular em pé continua a versão vertical 10
   `firebase/firestore.rules`: só os dois jogadores mexem na sala, e cada lance só vale de quem tem a vez.
 - Projeto Firebase: `xadrez-whatsapp` (login anônimo e Google ativos, Firestore em São Paulo, regras publicadas).
 
+### v140 · Español (05/12/2026)
+- Jogo inteiro disponível em espanhol, com tradução contextual (terminologia FIDE, tratamento por *tú*, espanhol neutro).
+- Detecção automática: quem abre o jogo com o espanhol como primeira língua do aparelho já entra em espanhol; nos demais casos, Português (Brasil).
+- Seletor no canto inferior direito com a bandeira do idioma ativo: Brasil, México, Colômbia, Espanha, Argentina, Peru e Venezuela (ou selo "ES" internacional). A troca é instantânea e fica salva no aparelho.
+- As vozes continuam em português; a legenda da tela Apoio aparece em espanhol.
+
 ### Ligar o jogo ao vivo
 1. console.firebase.google.com › criar projeto (sem Google Analytics).
 2. Authentication › Começar › Método de login › ativar **Anônimo** (e Google, para o login futuro).

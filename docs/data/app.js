@@ -26286,7 +26286,7 @@ Mestre.placementResult=function(res){
 
 /* Gancho de tela, preservando o roteamento e lógica já existentes. */
 var _mOldMenu=UiJs.menu;
-UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 30.11.2026');v.setAttribute('aria-label','Versão de 30 de novembro de 2026');}};
+UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 05.12.2026');v.setAttribute('aria-label','Versão de 5 de dezembro de 2026');}};
 var _mOldTraining=App.training;
 App.training=function(){_mOldTraining();var g=UiJs.root.querySelector('.menu.hub .mgrid');if(g){UiJs.mitem(g,{t:'Laboratório de alto rendimento',d:'Desafios progressivos · cálculo profundo · biblioteca dos mestres',f:Mestre.hub,wide:true,hl:true,ico:'ct'});}};
 Mestre.training=function(){var base=Mestre.clamp(Profile.d.pzElo||1200,650,2650),seen=Profile.seenMap(),tasks=[];for(var i=0;i<18;i++){var rating=Mestre.clamp(base-180+i*65,500,2900),tags=i%4===0?["endgame"]:i%3===0?["long","veryLong"]:null,ps=Puzzles.pick(tags,rating-100,rating+120,1,seen,i%3===0?4:0);if(!ps.length)continue;var p=ps[0];seen.h[p.id]=true;tasks.push(Study.pzTask(p,i%3===0,i%4===0?"finais":i%3===0?"calculo":"tatica"));}Drills.run('Treino de alto rendimento',tasks,{back:App.training});};
@@ -32903,8 +32903,10 @@ if(typeof V25!=='undefined')V25.page=function(back){V34.apoio(back);};
  * e depois fica fixa. Som desligado ou áudio bloqueado: a frase surge no mesmo ritmo, sem som. */
 var V95={a:null,url:null,t0:0,raf:0,done:false,
  L:[{t0:0.20,t1:3.05,w:'Uma grande ideia vale mais que mil contribuições.'},{t0:3.70,t1:4.80,w:'Deixe sua sugestão!'}]};
+/* v140: legenda em espanhol quando o jogo está em espanhol (a voz continua em português) */
+V95.lines=function(){return window.RDMI18N&&RDMI18N.lang==='es'?[{t0:0.20,t1:3.05,w:'Una gran idea vale más que mil contribuciones.'},{t0:3.70,t1:4.80,w:'¡Deja tu sugerencia!'}]:V95.L;};
 V95.times=function(){/* início de cada palavra, proporcional às letras dentro de cada trecho falado */
- var out=[];V95.L.forEach(function(l,li){var ws=l.w.split(' '),tot=ws.join('').length,acc=0;ws.forEach(function(w){out.push({w:w,line:li,t:l.t0+(l.t1-l.t0)*acc/tot});acc+=w.length;});});return out;};
+ var out=[];V95.lines().forEach(function(l,li){var ws=l.w.split(' '),tot=ws.join('').length,acc=0;ws.forEach(function(w){out.push({w:w,line:li,t:l.t0+(l.t1-l.t0)*acc/tot});acc+=w.length;});});return out;};
 V95.src=function(){
  if(V95.url)return V95.url;
  if(typeof window!=='undefined'&&window.XAPOIOAU)return V95.url=window.XAPOIOAU;
