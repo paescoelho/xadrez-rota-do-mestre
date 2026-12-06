@@ -617,6 +617,10 @@ pelo próprio vídeo desfocado. No celular em pé continua a versão vertical 10
   `firebase/firestore.rules`: só os dois jogadores mexem na sala, e cada lance só vale de quem tem a vez.
 - Projeto Firebase: `xadrez-whatsapp` (login anônimo e Google ativos, Firestore em São Paulo, regras publicadas).
 
+### v144 · Ajustes no espanhol (06/12/2026)
+
+- Dois textos que ainda apareciam em português na versão em espanhol: o título do painel do treinador durante a partida ("Entrenador · aprendizaje de esta jugada") e a descrição do Alfil na tela "Aprende antes de jugar".
+
 ### v143 · Vozes em espanhol no Apoio e na História (05/12/2026)
 
 - Em espanhol, a tela "Apoyo o sugerencia" traz a frase "Una gran idea vale más que mil aportes. / ¡Tu sugerencia cuenta!" com a nova locução em espanhol; as palavras aparecem no ritmo da fala, com o mesmo layout.
