@@ -422,14 +422,17 @@ if(typeof V25!=='undefined')V25.page=function(back){V34.apoio(back);};
  * e depois fica fixa. Som desligado ou áudio bloqueado: a frase surge no mesmo ritmo, sem som. */
 var V95={a:null,url:null,t0:0,raf:0,done:false,
  L:[{t0:0.20,t1:3.05,w:'Uma grande ideia vale mais que mil contribuições.'},{t0:3.70,t1:4.80,w:'Deixe sua sugestão!'}]};
-/* v140: legenda em espanhol quando o jogo está em espanhol (a voz continua em português) */
-V95.lines=function(){return window.RDMI18N&&RDMI18N.lang==='es'?[{t0:0.20,t1:3.05,w:'Una gran idea vale más que mil contribuciones.'},{t0:3.70,t1:4.80,w:'¡Deja tu sugerencia!'}]:V95.L;};
+/* v143: em espanhol, frase e locução próprias (tempos medidos na gravação em espanhol; cada trecho falado indica a linha em que entra) */
+V95.ES=[{t0:0.19,t1:1.28,w:'Una gran idea',line:0},{t0:1.57,t1:3.32,w:'vale más que mil aportes.',line:0},{t0:3.85,t1:5.39,w:'¡Tu sugerencia',line:1},{t0:5.89,t1:6.47,w:'cuenta!',line:1}];
+V95.es=function(){return !!(window.RDMI18N&&RDMI18N.lang==='es');};
+V95.lines=function(){return V95.es()?V95.ES:V95.L;};
 V95.times=function(){/* início de cada palavra, proporcional às letras dentro de cada trecho falado */
- var out=[];V95.lines().forEach(function(l,li){var ws=l.w.split(' '),tot=ws.join('').length,acc=0;ws.forEach(function(w){out.push({w:w,line:li,t:l.t0+(l.t1-l.t0)*acc/tot});acc+=w.length;});});return out;};
+ var out=[];V95.lines().forEach(function(l,li){var ln=l.line!=null?l.line:li,ws=l.w.split(' '),tot=ws.join('').length,acc=0;ws.forEach(function(w){out.push({w:w,line:ln,t:l.t0+(l.t1-l.t0)*acc/tot});acc+=w.length;});});return out;};
 V95.src=function(){
- if(V95.url)return V95.url;
- if(typeof window!=='undefined'&&window.XAPOIOAU)return V95.url=window.XAPOIOAU;
- var e=document.getElementById('res_apoioau');if(!e||!e.textContent)return null;
+ var k=V95.es()?'es':'pt';if(V95.url&&V95.uk===k)return V95.url;V95.url=null;V95.uk=k;
+ var x=k==='es'&&window.XAPOIOAU_ES?window.XAPOIOAU_ES:window.XAPOIOAU;
+ if(typeof window!=='undefined'&&x)return V95.url=x;
+ var e=k==='es'&&document.getElementById('res_apoioau_es');if(!e||!e.textContent)e=document.getElementById('res_apoioau');if(!e||!e.textContent)return null;
  try{var bin=atob(e.textContent.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);V95.url=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));}catch(err){return null;}
  return V95.url;
 };
@@ -451,7 +454,7 @@ V95.now=function(){/* posição na locução: o relógio do áudio quando ele es
 V95.frase=function(cur,again){
  var box=UiJs.el('div','v95-fr',cur),T=V95.times(),lines=[UiJs.el('div','v95-l1',box),UiJs.el('div','v95-l2',box)];
  var spans=T.map(function(x){var s=document.createElement('span');s.textContent=x.w;lines[x.line].appendChild(s);lines[x.line].appendChild(document.createTextNode(' '));return s;});
- box.setAttribute('aria-label',V95.L.map(function(l){return l.w;}).join(' '));
+ box.setAttribute('aria-label',V95.lines().map(function(l){return l.w;}).join(' '));
  if(again&&(V95.done||!V95.raf)){box.classList.add('fix');spans.forEach(function(s){s.className='on';});return;}
  if(again)return;/* a locução continua: o laço abaixo já procura a frase nova */
  V95.stop();V95.done=false;V95.t0=performance.now();
@@ -460,7 +463,7 @@ V95.frase=function(cur,again){
   try{if(!V95.a){V95.a=new Audio();V95.a.preload='auto';}V95.a.src=u;V95.a.currentTime=0;V95.vol(V95.a);
    var p=V95.a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
  }
- var end=V95.L[V95.L.length-1].t1+0.15;
+ var LL=V95.lines(),end=LL[LL.length-1].t1+0.15;
  var loop=function(){
   var b=document.querySelector('.v95-fr');
   if(!b){V95.stop();return;}/* saiu da tela: cala a locução */

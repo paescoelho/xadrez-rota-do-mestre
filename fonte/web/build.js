@@ -74,12 +74,17 @@ const histau=fs.readFileSync(__dirname+'/../media/historia_audio.mp3');
 const apoioau=fs.readFileSync(__dirname+'/../media/apoio_audio.mp3');
 /* v98: locução do botão Lichess na tela Jogar online */
 const lichau=fs.readFileSync(__dirname+'/../media/lichess_audio.mp3');
+/* v143: narração da História e locução do Apoio em espanhol */
+const histauEs=fs.readFileSync(__dirname+'/../media/historia_audio_es.mp3');
+const apoioauEs=fs.readFileSync(__dirname+'/../media/apoio_audio_es.mp3');
 const hdx=fs.readFileSync(__dirname+'/../media/intro_hd.json','utf8');
 let res='';
 for(const n of ['content','lpuzzles','openings','explorer','models']){const ext=n==='content'?'json':'txt';const txt=fs.readFileSync(__dirname+'/../res/'+n+'.'+ext,'utf8');if(/<\/script|<!--/i.test(txt))throw new Error('texto proibido em '+n);res+='<script type="text/plain" id="res_'+n+'">'+txt+'</script>\n';}
 res+='<script type="text/plain" id="res_histau">'+histau.toString('base64')+'</script>\n';
 res+='<script type="text/plain" id="res_apoioau">'+apoioau.toString('base64')+'</script>\n';
 res+='<script type="text/plain" id="res_lichau">'+lichau.toString('base64')+'</script>\n';
+res+='<script type="text/plain" id="res_histau_es">'+histauEs.toString('base64')+'</script>\n';
+res+='<script type="text/plain" id="res_apoioau_es">'+apoioauEs.toString('base64')+'</script>\n';
 const hd=fs.readFileSync(__dirname+'/../media/intro_hd.bin').toString('base64');
 const hdx16=fs.readFileSync(__dirname+'/../media/intro_hd16.json','utf8');
 const hd16=fs.readFileSync(__dirname+'/../media/intro_hd16.bin').toString('base64');
@@ -141,13 +146,15 @@ put('introhdx16.json',Buffer.from(hdx16,'utf8'));
  put('intro_hd16_es.bin',fs.readFileSync(__dirname+'/../media/intro_hd16_es.bin'));}
 put('historia.mp3',histau);
 put('apoio.mp3',apoioau);
+put('historia_es.mp3',histauEs);
+put('apoio_es.mp3',apoioauEs);
 put('lichess.mp3',lichau);
 put('es.json',Buffer.from(i18nDict,'utf8'));
 const U=n=>'data/'+n+'?v='+files[n];
 const loader=`<script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F=${JSON.stringify({res:[['res_content',U('content.json')],['res_lpuzzles',U('lpuzzles.txt')],['res_openings',U('openings.txt')],['res_explorer',U('explorer.txt')],['res_models',U('models.txt')],['res_sfjs',U('sf.js')]],intro:[['introfr',U('introfr.json')],['introau',U('introau.txt')],['introhdx',U('introhdx.json')]],hd:U('intro_hd.bin'),hd16:U('intro_hd16.bin'),hdx16:U('introhdx16.json'),intro_es:[['introfr',U('introfr_es.json')],['introau',U('introau_es.txt')],['introhdx',U('introhdx_es.json')]],hd_es:U('intro_hd_es.bin'),hd16_es:U('intro_hd16_es.bin'),hdx16_es:U('introhdx16_es.json'),histau:U('historia.mp3'),apoioau:U('apoio.mp3'),lichau:U('lichess.mp3'),wasm:U('sf.wasm'),app:U('app.js'),es:U('es.json')})};
+ var F=${JSON.stringify({res:[['res_content',U('content.json')],['res_lpuzzles',U('lpuzzles.txt')],['res_openings',U('openings.txt')],['res_explorer',U('explorer.txt')],['res_models',U('models.txt')],['res_sfjs',U('sf.js')]],intro:[['introfr',U('introfr.json')],['introau',U('introau.txt')],['introhdx',U('introhdx.json')]],hd:U('intro_hd.bin'),hd16:U('intro_hd16.bin'),hdx16:U('introhdx16.json'),intro_es:[['introfr',U('introfr_es.json')],['introau',U('introau_es.txt')],['introhdx',U('introhdx_es.json')]],hd_es:U('intro_hd_es.bin'),hd16_es:U('intro_hd16_es.bin'),hdx16_es:U('introhdx16_es.json'),histau:U('historia.mp3'),apoioau:U('apoio.mp3'),histau_es:U('historia_es.mp3'),apoioau_es:U('apoio_es.mp3'),lichau:U('lichess.mp3'),wasm:U('sf.wasm'),app:U('app.js'),es:U('es.json')})};
  window.XI18N_URL=new URL(F.es,location.href).href;
  /* v142: quem joga em espanhol recebe a abertura em espanhol */
  if(window.RDMI18N&&RDMI18N.lang==='es'){F.intro=F.intro_es;F.hd=F.hd_es;F.hd16=F.hd16_es;F.hdx16=F.hdx16_es;}
@@ -157,7 +164,7 @@ const loader=`<script>
  function step(){done++;bar.style.width=Math.round(done*100/total)+'%';}
  function txt(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.text();}).then(function(t){step();return t;});}
  function tag(id,t,type){var e=document.getElementById(id);if(!e){e=document.createElement('script');e.type=type||'text/plain';e.id=id;document.body.appendChild(e);}e.textContent=t;}
- window.XSFURL=new URL(F.wasm,location.href).href;window.XHISTAU=new URL(F.histau,location.href).href;window.XAPOIOAU=new URL(F.apoioau,location.href).href;window.XLICHAU=new URL(F.lichau,location.href).href;
+ window.XSFURL=new URL(F.wasm,location.href).href;window.XHISTAU=new URL(F.histau,location.href).href;window.XAPOIOAU=new URL(F.apoioau,location.href).href;window.XHISTAU_ES=new URL(F.histau_es,location.href).href;window.XAPOIOAU_ES=new URL(F.apoioau_es,location.href).href;window.XLICHAU=new URL(F.lichau,location.href).href;
  var jobs=F.res.map(function(x){return txt(x[1]).then(function(t){tag(x[0],t);});});
  if(slow){window.XLITE=true;tag('introfr','[]','application/json');tag('introhdx','null','application/json');}
  else{jobs=jobs.concat(F.intro.map(function(x){return txt(x[1]).then(function(t){tag(x[0],t,x[0]==='introau'?'text/plain':'application/json');});}));
@@ -185,7 +192,7 @@ for(const f of fs.readdirSync(__dirname+'/icons'))fs.copyFileSync(__dirname+'/ic
 fs.writeFileSync(S+'/manifest.webmanifest',JSON.stringify({name:'Xadrez · Rota do Mestre',short_name:'Rota do Mestre',description:'Treinador de xadrez: jogue, aprenda e acompanhe o seu pensamento.',lang:'pt-BR',start_url:'./',scope:'./',display:'standalone',orientation:'portrait',background_color:'#0b0d10',theme_color:'#0b0d10',
  icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'},{src:'icons/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,1));
 /* a abertura 16:9 (5,7 MB) não entra no pré-cache: quem usa computador guarda ao abrir; o celular não baixa à toa */
-const core=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/lendas-portraits.webp'].concat(Object.keys(files).filter(n=>n!=='intro_hd16.bin'&&n!=='introhdx16.json'&&!/_es\.(bin|json|txt)$/.test(n)).map(U));
+const core=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/lendas-portraits.webp'].concat(Object.keys(files).filter(n=>n!=='intro_hd16.bin'&&n!=='introhdx16.json'&&!/_es\.(bin|json|txt|mp3)$/.test(n)).map(U));
 const ver=crypto.createHash('md5').update(idx+JSON.stringify(files)).digest('hex').slice(0,10);
 fs.writeFileSync(S+'/sw.js',`/* cache offline do Rota do Mestre (gerado pelo build) */
 const V='rdm-${ver}';

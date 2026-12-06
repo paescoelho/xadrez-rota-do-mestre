@@ -94,10 +94,13 @@ if(V25_UI){(function(){
 /* ======================= v25: narração da História do xadrez ======================= */
 V25.hist={a:null,url:null,on:false};
 V25.histSrc=function(cb){
- var H=V25.hist;if(H.url){cb(H.url);return;}
- if(typeof window!=='undefined'&&window.XHISTAU){fetch(window.XHISTAU).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){H.url=URL.createObjectURL(b);cb(H.url);}).catch(function(){cb(null);});return;}
- var e=document.getElementById('res_histau');if(!e||!e.textContent){cb(null);return;}
- try{var bin=atob(e.textContent.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);H.url=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));cb(H.url);}catch(err){cb(null);}
+ /* v143: narração em espanhol quando o jogo está em espanhol (sem ela, fica a narração em português) */
+ var H=V25.hist,es=!!(window.RDMI18N&&RDMI18N.lang==='es'),k=es?'es':'pt';
+ if(H.url&&H.k===k){cb(H.url);return;}
+ var x=es&&window.XHISTAU_ES?window.XHISTAU_ES:window.XHISTAU;
+ if(typeof window!=='undefined'&&x){fetch(x).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){H.url=URL.createObjectURL(b);H.k=k;cb(H.url);}).catch(function(){cb(null);});return;}
+ var e=es&&document.getElementById('res_histau_es');if(!e||!e.textContent)e=document.getElementById('res_histau');if(!e||!e.textContent){cb(null);return;}
+ try{var bin=atob(e.textContent.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);H.url=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));H.k=k;cb(H.url);}catch(err){cb(null);}
 };
 V25.histPlay=function(){
  var H=V25.hist;

@@ -154,8 +154,10 @@ function walk(root){
   if(!root)return;
   if(root.nodeType===3){doText(root);return;}
   if(root.nodeType!==1&&root.nodeType!==11&&root.nodeType!==9)return;
-  if(root.nodeType===1){if(skipEl(root))return;doAttrs(root);doTitle(root);}
+  if(root.nodeType===1){if(root.nodeName==='TEXTAREA'&&!root.hasAttribute('data-no-tr'))doAttrs(root);/* v143: dica do campo de texto também é traduzida (o conteúdo digitado não) */
+    if(skipEl(root))return;doAttrs(root);doTitle(root);}
   var tw=DOC.createTreeWalker(root,5,{acceptNode:function(n){
+    if(n.nodeType===1&&n.nodeName==='TEXTAREA'&&!n.hasAttribute('data-no-tr'))doAttrs(n);
     if(n.nodeType===1&&(SKIP[n.nodeName]||n.isContentEditable||n.hasAttribute('data-no-tr')))return 2;/* rejeita o ramo */
     return 1;}}),n;
   while((n=tw.nextNode())){if(n.nodeType===3)doText(n);else{doAttrs(n);if(n.className==='mtitle')doTitle(n);}}

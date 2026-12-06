@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v142</title>
+<title>Xadrez · Rota do Mestre — v143</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -2650,8 +2650,10 @@ function walk(root){
   if(!root)return;
   if(root.nodeType===3){doText(root);return;}
   if(root.nodeType!==1&&root.nodeType!==11&&root.nodeType!==9)return;
-  if(root.nodeType===1){if(skipEl(root))return;doAttrs(root);doTitle(root);}
+  if(root.nodeType===1){if(root.nodeName==='TEXTAREA'&&!root.hasAttribute('data-no-tr'))doAttrs(root);/* v143: dica do campo de texto também é traduzida (o conteúdo digitado não) */
+    if(skipEl(root))return;doAttrs(root);doTitle(root);}
   var tw=DOC.createTreeWalker(root,5,{acceptNode:function(n){
+    if(n.nodeType===1&&n.nodeName==='TEXTAREA'&&!n.hasAttribute('data-no-tr'))doAttrs(n);
     if(n.nodeType===1&&(SKIP[n.nodeName]||n.isContentEditable||n.hasAttribute('data-no-tr')))return 2;/* rejeita o ramo */
     return 1;}}),n;
   while((n=tw.nextNode())){if(n.nodeType===3)doText(n);else{doAttrs(n);if(n.className==='mtitle')doTitle(n);}}
@@ -2878,7 +2880,7 @@ window.XHD=(function(){
 <script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","intro_es":[["introfr","data/introfr_es.json?v=f04a5e95e4"],["introau","data/introau_es.txt?v=ed420dead7"],["introhdx","data/introhdx_es.json?v=cabb2e00a7"]],"hd_es":"data/intro_hd_es.bin?v=8dcfb0f55c","hd16_es":"data/intro_hd16_es.bin?v=9087f1a251","hdx16_es":"data/introhdx16_es.json?v=189aa2230c","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=7fc175e41a","es":"data/es.json?v=de7eb7e2c9"};
+ var F={"res":[["res_content","data/content.json?v=facebd0421"],["res_lpuzzles","data/lpuzzles.txt?v=6a7f7438c2"],["res_openings","data/openings.txt?v=0433d98604"],["res_explorer","data/explorer.txt?v=a49e3a075b"],["res_models","data/models.txt?v=d4b717e2fe"],["res_sfjs","data/sf.js?v=81cc4511ff"]],"intro":[["introfr","data/introfr.json?v=361b412139"],["introau","data/introau.txt?v=ce6089d3a7"],["introhdx","data/introhdx.json?v=efe43de4ba"]],"hd":"data/intro_hd.bin?v=2f137ab566","hd16":"data/intro_hd16.bin?v=873ca44d34","hdx16":"data/introhdx16.json?v=ffb050a168","intro_es":[["introfr","data/introfr_es.json?v=f04a5e95e4"],["introau","data/introau_es.txt?v=ed420dead7"],["introhdx","data/introhdx_es.json?v=cabb2e00a7"]],"hd_es":"data/intro_hd_es.bin?v=8dcfb0f55c","hd16_es":"data/intro_hd16_es.bin?v=9087f1a251","hdx16_es":"data/introhdx16_es.json?v=189aa2230c","histau":"data/historia.mp3?v=87e853c025","apoioau":"data/apoio.mp3?v=a67289dc4c","histau_es":"data/historia_es.mp3?v=b95f82ded2","apoioau_es":"data/apoio_es.mp3?v=c25cb83798","lichau":"data/lichess.mp3?v=420a0f7dec","wasm":"data/sf.wasm?v=c56761eebb","app":"data/app.js?v=28f4f3ce61","es":"data/es.json?v=ef76c5d938"};
  window.XI18N_URL=new URL(F.es,location.href).href;
  /* v142: quem joga em espanhol recebe a abertura em espanhol */
  if(window.RDMI18N&&RDMI18N.lang==='es'){F.intro=F.intro_es;F.hd=F.hd_es;F.hd16=F.hd16_es;F.hdx16=F.hdx16_es;}
@@ -2888,7 +2890,7 @@ window.XHD=(function(){
  function step(){done++;bar.style.width=Math.round(done*100/total)+'%';}
  function txt(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.text();}).then(function(t){step();return t;});}
  function tag(id,t,type){var e=document.getElementById(id);if(!e){e=document.createElement('script');e.type=type||'text/plain';e.id=id;document.body.appendChild(e);}e.textContent=t;}
- window.XSFURL=new URL(F.wasm,location.href).href;window.XHISTAU=new URL(F.histau,location.href).href;window.XAPOIOAU=new URL(F.apoioau,location.href).href;window.XLICHAU=new URL(F.lichau,location.href).href;
+ window.XSFURL=new URL(F.wasm,location.href).href;window.XHISTAU=new URL(F.histau,location.href).href;window.XAPOIOAU=new URL(F.apoioau,location.href).href;window.XHISTAU_ES=new URL(F.histau_es,location.href).href;window.XAPOIOAU_ES=new URL(F.apoioau_es,location.href).href;window.XLICHAU=new URL(F.lichau,location.href).href;
  var jobs=F.res.map(function(x){return txt(x[1]).then(function(t){tag(x[0],t);});});
  if(slow){window.XLITE=true;tag('introfr','[]','application/json');tag('introhdx','null','application/json');}
  else{jobs=jobs.concat(F.intro.map(function(x){return txt(x[1]).then(function(t){tag(x[0],t,x[0]==='introau'?'text/plain':'application/json');});}));
