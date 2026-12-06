@@ -131,6 +131,14 @@ put('introhdx.json',Buffer.from(hdx,'utf8'));
 put('intro_hd.bin',fs.readFileSync(__dirname+'/../media/intro_hd.bin'));
 put('intro_hd16.bin',fs.readFileSync(__dirname+'/../media/intro_hd16.bin'));
 put('introhdx16.json',Buffer.from(hdx16,'utf8'));
+/* v142: abertura em espanhol (mesmo vídeo, cartelas e voz em espanhol); baixada só por quem joga em espanhol */
+{const fdirEs=__dirname+'/../media/stills_es/';
+ put('introfr_es.json',Buffer.from(JSON.stringify(fs.readdirSync(fdirEs).filter(f=>f.endsWith('.webp')).sort().map(f=>fs.readFileSync(fdirEs+f).toString('base64'))),'utf8'));
+ put('introau_es.txt',Buffer.from(fs.readFileSync(__dirname+'/../media/intro_audio_es.mp3').toString('base64'),'utf8'));
+ put('introhdx_es.json',fs.readFileSync(__dirname+'/../media/intro_hd_es.json'));
+ put('intro_hd_es.bin',fs.readFileSync(__dirname+'/../media/intro_hd_es.bin'));
+ put('introhdx16_es.json',fs.readFileSync(__dirname+'/../media/intro_hd16_es.json'));
+ put('intro_hd16_es.bin',fs.readFileSync(__dirname+'/../media/intro_hd16_es.bin'));}
 put('historia.mp3',histau);
 put('apoio.mp3',apoioau);
 put('lichess.mp3',lichau);
@@ -139,8 +147,10 @@ const U=n=>'data/'+n+'?v='+files[n];
 const loader=`<script>
 /* carregador do site: baixa (ou pega do cache offline) os arquivos do jogo, mostra o progresso e inicia o app */
 (function(){
- var F=${JSON.stringify({res:[['res_content',U('content.json')],['res_lpuzzles',U('lpuzzles.txt')],['res_openings',U('openings.txt')],['res_explorer',U('explorer.txt')],['res_models',U('models.txt')],['res_sfjs',U('sf.js')]],intro:[['introfr',U('introfr.json')],['introau',U('introau.txt')],['introhdx',U('introhdx.json')]],hd:U('intro_hd.bin'),hd16:U('intro_hd16.bin'),hdx16:U('introhdx16.json'),histau:U('historia.mp3'),apoioau:U('apoio.mp3'),lichau:U('lichess.mp3'),wasm:U('sf.wasm'),app:U('app.js'),es:U('es.json')})};
+ var F=${JSON.stringify({res:[['res_content',U('content.json')],['res_lpuzzles',U('lpuzzles.txt')],['res_openings',U('openings.txt')],['res_explorer',U('explorer.txt')],['res_models',U('models.txt')],['res_sfjs',U('sf.js')]],intro:[['introfr',U('introfr.json')],['introau',U('introau.txt')],['introhdx',U('introhdx.json')]],hd:U('intro_hd.bin'),hd16:U('intro_hd16.bin'),hdx16:U('introhdx16.json'),intro_es:[['introfr',U('introfr_es.json')],['introau',U('introau_es.txt')],['introhdx',U('introhdx_es.json')]],hd_es:U('intro_hd_es.bin'),hd16_es:U('intro_hd16_es.bin'),hdx16_es:U('introhdx16_es.json'),histau:U('historia.mp3'),apoioau:U('apoio.mp3'),lichau:U('lichess.mp3'),wasm:U('sf.wasm'),app:U('app.js'),es:U('es.json')})};
  window.XI18N_URL=new URL(F.es,location.href).href;
+ /* v142: quem joga em espanhol recebe a abertura em espanhol */
+ if(window.RDMI18N&&RDMI18N.lang==='es'){F.intro=F.intro_es;F.hd=F.hd_es;F.hd16=F.hd16_es;F.hdx16=F.hdx16_es;}
  var c=navigator.connection||{},slow=!!(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''));
  var box=document.createElement('div');box.id='boot';box.innerHTML='<div class="bt">Rota do Mestre</div><div class="bb"><i></i></div><div class="bs">Preparando o tabuleiro…</div>';document.body.appendChild(box);
  var bar=box.querySelector('i'),msg=box.querySelector('.bs'),done=0,total=F.res.length+(slow?0:F.intro.length+1)+1;
@@ -175,7 +185,7 @@ for(const f of fs.readdirSync(__dirname+'/icons'))fs.copyFileSync(__dirname+'/ic
 fs.writeFileSync(S+'/manifest.webmanifest',JSON.stringify({name:'Xadrez · Rota do Mestre',short_name:'Rota do Mestre',description:'Treinador de xadrez: jogue, aprenda e acompanhe o seu pensamento.',lang:'pt-BR',start_url:'./',scope:'./',display:'standalone',orientation:'portrait',background_color:'#0b0d10',theme_color:'#0b0d10',
  icons:[{src:'icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'},{src:'icons/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,1));
 /* a abertura 16:9 (5,7 MB) não entra no pré-cache: quem usa computador guarda ao abrir; o celular não baixa à toa */
-const core=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/lendas-portraits.webp'].concat(Object.keys(files).filter(n=>n!=='intro_hd16.bin'&&n!=='introhdx16.json').map(U));
+const core=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/lendas-portraits.webp'].concat(Object.keys(files).filter(n=>n!=='intro_hd16.bin'&&n!=='introhdx16.json'&&!/_es\.(bin|json|txt)$/.test(n)).map(U));
 const ver=crypto.createHash('md5').update(idx+JSON.stringify(files)).digest('hex').slice(0,10);
 fs.writeFileSync(S+'/sw.js',`/* cache offline do Rota do Mestre (gerado pelo build) */
 const V='rdm-${ver}';

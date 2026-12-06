@@ -617,6 +617,11 @@ pelo próprio vídeo desfocado. No celular em pé continua a versão vertical 10
   `firebase/firestore.rules`: só os dois jogadores mexem na sala, e cada lance só vale de quem tem a vez.
 - Projeto Firebase: `xadrez-whatsapp` (login anônimo e Google ativos, Firestore em São Paulo, regras publicadas).
 
+### v142 · Abertura em espanhol (05/12/2026)
+
+- Quem joga em espanhol agora vê a abertura em espanhol: mesmas cenas, música e efeitos, com as cartelas "Muévete en silencio", "Solo habla cuando sea / hora de decir…" e "Jaque mate" escritas no mesmo estilo e preenchidas no ritmo da nova narração. A voz em português foi separada da trilha e a narração em espanhol entrou no mesmo lugar, nas versões vertical (celular) e 16:9 (computador).
+- Quem joga em português continua com a abertura original, sem alterações. A versão em espanhol só é baixada por quem joga em espanhol.
+
 ### v141 · Título em espanhol (05/12/2026)
 
 - No Centro de Treino em espanhol, o título ("Centro de Entrenamiento") ficava enorme e cobria a seta de voltar, que não respondia ao toque no celular. Agora, só em espanhol, ele usa fonte menor, reserva espaço nas laterais e quebra em duas linhas equilibradas; a seta voltou a ficar sempre por cima.
