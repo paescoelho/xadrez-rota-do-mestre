@@ -2566,3 +2566,71 @@ var V138=(function(){
  try{new MutationObserver(function(){if(!busy)later();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
  later();
 })();
+
+/* ======================= v147 — relógio da partida numa barra, como a do Elo =======================
+ * Troca os botões "Sem relógio / 10 min / 30 min" por uma barra com os ritmos mais usados.
+ * A pontuação continua nas três categorias de sempre: Sem relógio (std), até 15 min (rapid: bullet,
+ * blitz e rápido) e 30 min ou mais (classic). A classificação Bullet/Blitz/Rápido/Clássico segue a do
+ * Lichess (tempo inicial + 40 × incremento). O tempo escolhido fica salvo neste aparelho.
+ */
+var V147={
+ TC:[['Sem relógio',0,0,'std','livre'],['1 + 0',1,0,'rapid','Bullet'],['2 + 1',2,1,'rapid','Bullet'],['3 + 2',3,2,'rapid','Blitz'],['5 + 3',5,3,'rapid','Blitz'],
+     ['10 + 0',10,0,'rapid','Rápido'],['10 + 5',10,5,'rapid','Rápido'],['15 + 10',15,10,'rapid','Rápido'],['30 + 0',30,0,'classic','Clássico'],['90 + 30',90,30,'classic','Clássico']],
+ MARK:{0:'∞',3:'3+2',6:'10+5',9:'90+30'},
+ COL:{Bullet:'#e0645a',Blitz:'#f0a13a','Rápido':'#3cc488','Clássico':'#d6b262'},
+ ANG:{livre:0,Bullet:300,Blitz:240,'Rápido':150,'Clássico':60},
+ get:function(){var O=App.opts||{},i=-1;try{i=parseInt(localStorage.getItem('rdm_tc'),10);}catch(e){}
+  if(!(i>=0&&i<V147.TC.length)||V147.TC[i][3]!==(O.cat||'std'))i=O.cat==='rapid'?6:(O.cat==='classic'?8:0);return i;},
+ set:function(i){try{localStorage.setItem('rdm_tc',String(i));}catch(e){}var O=App.opts||(App.opts={});O.cat=V147.TC[i][3];},
+ svg:function(){return '<svg class="v147-sw" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="v147g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a8"/><stop offset="1" stop-color="#b98a2f"/></linearGradient></defs>'+
+  '<rect x="13" y="1.5" width="6" height="3" rx="1.2" fill="url(#v147g)"/><rect x="15" y="4" width="2" height="3" fill="url(#v147g)"/><path d="M24.6 7.6l2-2" stroke="url(#v147g)" stroke-width="2" stroke-linecap="round"/>'+
+  '<circle cx="16" cy="18" r="11" fill="rgba(20,17,10,.6)" stroke="url(#v147g)" stroke-width="1.8"/><path class="v147-ar" fill="rgba(242,210,122,.22)"/>'+
+  '<g class="v147-tk" stroke="#e9cf8a" stroke-width="1" opacity=".7"><line x1="16" y1="8.6" x2="16" y2="10.2"/><line x1="16" y1="8.6" x2="16" y2="10.2" transform="rotate(90 16 18)"/><line x1="16" y1="8.6" x2="16" y2="10.2" transform="rotate(180 16 18)"/><line x1="16" y1="8.6" x2="16" y2="10.2" transform="rotate(270 16 18)"/></g>'+
+  '<g class="v147-hd"><line x1="16" y1="18" x2="16" y2="9.5" stroke="#fbe7a8" stroke-width="1.6" stroke-linecap="round"/></g><circle class="v147-pv" cx="16" cy="18" r="1.6" fill="#fbe7a8"/>'+
+  '<path class="v147-inf" d="M11.2 18c0-1.6 1.1-2.6 2.4-2.6 2.4 0 3.2 5.2 5.6 5.2 1.3 0 2.4-1 2.4-2.6s-1.1-2.6-2.4-2.6c-2.4 0-3.2 5.2-5.6 5.2-1.3 0-2.4-1-2.4-2.6z" fill="none" stroke="#f2d27a" stroke-width="1.5"/></svg>';},
+ row:function(sg){
+  if(sg.querySelector('.v147-row'))return;
+  var gg=sg.querySelector('.segg');if(gg)gg.style.display='none';
+  var n=V147.TC.length-1,row=UiJs.el('div','v103-row v103-lv v147-row',sg);
+  row.innerHTML='<span class="v103-ln v147-ln">'+V147.svg()+'<span class="v147-tx"><b></b><i></i></span></span><span class="v103-rg v122-rg"><input type="range" min="0" max="'+n+'" step="1" aria-label="Tempo da partida"><span class="v122-tk" aria-hidden="true"></span></span>';
+  var rg=row.querySelector('input'),tk=row.querySelector('.v122-tk'),b=row.querySelector('.v147-tx b'),it=row.querySelector('.v147-tx i'),sw=row.querySelector('.v147-sw');
+  V147.TC.forEach(function(t,i){var m=UiJs.el('i','',tk);m.style.left=(i/n*100)+'%';if(V147.MARK[i]){var sp=document.createElement('span');sp.textContent=V147.MARK[i];m.appendChild(sp);}});
+  var show=function(i){var t=V147.TC[i],k=t[4],a=V147.ANG[k],c=V147.COL[k];
+   b.textContent=t[0];rg.style.setProperty('--f',String(i/n));
+   rg.setAttribute('aria-valuetext',t[0]+(k==='livre'?'':', '+k));
+   [].forEach.call(tk.children,function(m,j){m.classList.toggle('on',j<=i);});
+   sw.classList.toggle('inf',k==='livre');
+   sw.querySelector('.v147-hd').style.transform='rotate('+a+'deg)';
+   var r=a*Math.PI/180;sw.querySelector('.v147-ar').setAttribute('d',k==='livre'?'':'M16 18L16 7A11 11 0 '+(a>180?1:0)+' 1 '+(16+11*Math.sin(r)).toFixed(2)+' '+(18-11*Math.cos(r)).toFixed(2)+'Z');
+   if(k==='livre'){it.className='';it.textContent='sem pontuação';it.removeAttribute('style');}
+   else{it.className='v147-cat';it.textContent=k;it.style.color=c;it.style.borderColor=c+'66';it.style.background=c+'22';}
+  };
+  var i0=V147.get();rg.value=i0;show(i0);
+  rg.oninput=function(){show(+rg.value);};
+  rg.onchange=function(){V147.set(+rg.value);};
+ },
+ apply:function(){
+  var g=App.G;if(!g||!g.base)return;
+  var i=V147.get(),t=V147.TC[i];if(!t[1]||t[3]!==g.cat)return;
+  g.base=t[1]*60000;g.inc=t[2]*1000;g.clock=[g.base,g.base];
+  try{App.saveCurrent();}catch(e){}
+ }
+};
+(function(){
+ if(typeof App==='undefined'||typeof document==='undefined')return;
+ var sg0=App.setupGame;
+ if(sg0)App.setupGame=function(){var r=sg0.apply(this,arguments);
+  try{var cur=document.querySelectorAll('.seg');for(var i=0;i<cur.length;i++){var l=cur[i].querySelector('.segl');if(l&&/^Ritmo/.test(l.textContent))V147.row(cur[i]);}}catch(e){}
+  return r;};
+ var ng0=App.newGame;
+ if(ng0)App.newGame=function(){var r=ng0.apply(this,arguments);try{V147.apply();}catch(e){}return r;};
+ var st=document.createElement('style');
+ st.textContent='.v147-row{grid-column:1/-1}'+
+  '.v147-row .v147-ln{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;text-align:left;flex:0 0 142px;min-width:142px;margin-right:6px}'+
+  '.v147-sw{flex:none;width:28px;height:28px;margin-right:8px;filter:drop-shadow(0 0 6px rgba(230,190,100,.35))}'+
+  '.v147-sw .v147-hd{transform-origin:16px 18px;transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}'+
+  '.v147-sw .v147-inf{display:none}.v147-sw.inf .v147-inf{display:inline}.v147-sw.inf .v147-hd,.v147-sw.inf .v147-pv,.v147-sw.inf .v147-tk{display:none}'+
+  '.v147-tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.v147-tx b{white-space:nowrap}'+
+  '.v147-tx i.v147-cat{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:9px;border:1px solid;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:1}';
+ (document.head||document.documentElement).appendChild(st);
+})();
