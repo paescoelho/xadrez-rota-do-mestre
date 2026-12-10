@@ -2499,3 +2499,70 @@ var V138=(function(){
   }catch(e){if(window.console)console.error(e);}
   return r;};
 })();
+
+/* ======================= v145 — botões proporcionais no computador =======================
+ * No celular nada muda (abaixo de 700px de largura o ajuste fica desligado).
+ * No computador o menu calcula uma escala (de 1x até ~1,6x) e aumenta texto, ícone e símbolo animado
+ * juntos, na mesma proporção que eles têm no celular. É a maior escala que cabe em TODOS os botões do
+ * mesmo tipo sem cortar texto nem passar de ~72% da altura; assim os botões ficam iguais entre si e
+ * acompanham o tamanho da janela.
+ */
+(function(){
+ if(typeof window==='undefined'||typeof document==='undefined'||!window.matchMedia)return;
+ var mq=window.matchMedia('(min-width:700px)'),BASE=178,KMAX=1.6,busy=false,tm=0,last='';
+ function isWide(b){return b.classList.contains('pnl')||b.classList.contains('hstb');}
+ function parts(b){
+  if(isWide(b)){var t=b.querySelector(':scope>.pn-tx,:scope>.hs-tx');return t?[].slice.call(t.children):[];}
+  return [].slice.call(b.children);
+ }
+ function fits(b,ps){
+  var R=b.getBoundingClientRect(),cs=getComputedStyle(b),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,
+      L=R.left+pl*.6,Rr=R.right-pr*.6,top=1e9,bot=-1e9;
+  if(isWide(b)){var t=b.querySelector(':scope>.pn-tx,:scope>.hs-tx');if(t){var q=t.getBoundingClientRect();Rr=Math.min(Rr,q.right);}}
+  for(var i=0;i<ps.length;i++){var p=ps[i];if(getComputedStyle(p).position==='absolute')continue;
+   var r=p.getBoundingClientRect();if(!r.width)continue;
+   if(r.left<L-1||r.right>Rr+1)return false;
+   if(p.classList.contains('mic')){if(r.height>R.height*.86)return false;continue;}
+   top=Math.min(top,r.top);bot=Math.max(bot,r.bottom);}
+  if(bot>top&&bot-top>R.height*(b.__v145d?.9:.74))return false;
+  var tx=b.querySelectorAll('.mt,.md');
+  for(var j=0;j<tx.length;j++){var x=tx[j];if(x.scrollWidth>x.clientWidth+1)return false;}
+  return true;
+ }
+ function setK(ps,k){for(var i=0;i<ps.length;i++)ps[i].style.zoom=k===1?'':String(k);}
+ function best(b,ps){
+  setK(ps,1);b.__v145d=false;
+  var w=b.getBoundingClientRect().width;if(!w||!ps.length)return 1;
+  if(!fits(b,ps))b.__v145d=true;
+  var hi=Math.min(KMAX,isWide(b)?w/BASE*.4+.6:w/BASE),lo=1;
+  if(hi<=1.02)return 1;
+  setK(ps,hi);if(fits(b,ps))return hi;
+  for(var n=0;n<7;n++){var m=(lo+hi)/2;setK(ps,m);if(fits(b,ps))lo=m;else hi=m;}
+  return Math.floor(lo*100)/100;
+ }
+ function run(){
+  busy=true;
+  try{
+   var gs=document.querySelectorAll('.mgrid'),key=innerWidth+'x'+innerHeight+'|'+mq.matches;
+   for(var g=0;g<gs.length;g++){var bs=gs[g].querySelectorAll(':scope>.mitem');for(var i=0;i<bs.length;i++)key+='|'+bs[i].textContent.length+':'+Math.round(bs[i].getBoundingClientRect().width);}
+   if(key!==last){last=key;
+    var N=[],W=[];
+    for(var g2=0;g2<gs.length;g2++){[].slice.call(gs[g2].querySelectorAll(':scope>.mitem')).forEach(function(b){(isWide(b)?W:N).push(b);});}
+    if(!mq.matches){N.concat(W).forEach(function(b){setK(parts(b),1);});}
+    else{
+     var kn=KMAX;N.forEach(function(b){kn=Math.min(kn,best(b,parts(b)));});
+     N.forEach(function(b){setK(parts(b),kn);});
+     var kw=N.length?kn:KMAX;W.forEach(function(b){kw=Math.min(kw,best(b,parts(b)));});
+     W.forEach(function(b){setK(parts(b),kw);});
+    }
+   }
+  }catch(e){}
+  setTimeout(function(){busy=false;},0);
+ }
+ function later(){clearTimeout(tm);tm=setTimeout(function(){requestAnimationFrame(run);},90);}
+ window.addEventListener('resize',later);
+ if(mq.addEventListener)mq.addEventListener('change',later);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){last='';later();});
+ try{new MutationObserver(function(){if(!busy)later();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+ later();
+})();
