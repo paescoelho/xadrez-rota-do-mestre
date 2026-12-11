@@ -37975,5 +37975,33 @@ var V147={
  (document.head||document.documentElement).appendChild(st);
 })();
 
+/* ======================= v149 — celular deitado: tabuleiro do tamanho da altura da tela =======================
+ * Com o celular na horizontal (altura até 500px), os botões da partida viram uma coluna estreita à esquerda,
+ * o tabuleiro ocupa toda a altura disponível e o painel (Radar, comentários) fica com o resto à direita.
+ */
+(function(){
+ if(typeof document==='undefined')return;
+ var st=document.createElement('style');
+ st.textContent='@media (orientation:landscape) and (max-height:500px){'+
+  '.bp>.bcol:has(>.game-actions .btn){--v149b:calc(100dvh - 10px);display:grid!important;grid-template-columns:64px var(--v149b);grid-auto-rows:min-content;column-gap:6px;align-content:start;width:auto!important;max-width:none!important;padding:4px 6px 0 4px!important;flex:none}'+
+  '.bp>.bcol:has(>.game-actions .btn)>*{grid-column:2;min-width:0}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.game-actions{grid-column:1;grid-row:1/span 30;width:64px!important;height:var(--v149b);padding:0!important;margin:0!important}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.game-actions>.btns{display:flex!important;flex-direction:column;gap:6px;height:100%;padding:0!important;margin:0!important;width:100%}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.game-actions>.btns>.btn{flex:1 1 0;width:100%!important;min-width:0;min-height:0;margin:0!important;padding:0 1px!important;font-size:11px;letter-spacing:-.01em;line-height:1.15;white-space:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.game-actions>.btns>.v30-opp{flex:0 0 auto;width:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 0;position:static!important}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.game-actions>.btns>.v30-opp b{font-size:12px}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.board{width:var(--v149b)!important;height:var(--v149b)!important;max-width:none!important;margin:0!important}'+
+  '.bp>.bcol:has(>.game-actions .btn)>.game-chance{width:var(--v149b)!important}'+
+  '.shell:not(.v30-game) .bp>.bcol:has(>.game-actions .btn){--v149b:calc(100dvh - 60px)}'+
+  '.bp>.bcol:has(>.board):not(:has(>.game-actions .btn)){--v149b:calc(100dvh - 60px);width:auto!important;max-width:none!important;flex:none;padding:4px 6px 0!important}'+
+  '.bp>.bcol:has(>.board):not(:has(>.game-actions .btn))>.board{width:var(--v149b)!important;height:var(--v149b)!important;max-width:none!important;margin:0 auto!important}'+
+  '.bp>.bcol:has(>.board):not(:has(>.game-actions .btn))>.game-chance{width:var(--v149b)!important}'+
+  '.bp:has(>.bcol>.board)>.panel{flex:1 1 auto;min-width:0}'+
+  '.bp:has(>.bcol>.game-actions .btn)>.panel{flex:1 1 auto;min-width:0;max-height:100dvh;overflow-y:auto}'+
+ '}'+
+ '@media (orientation:landscape) and (max-height:500px) and (max-width:760px){.bp:has(>.bcol>.game-actions .btn)>.panel .v138-lg{display:none}}';
+ (document.head||document.documentElement).appendChild(st);
+})();
+
 Main.main();
 })(typeof exports != "undefined" ? exports : typeof window != "undefined" ? window : typeof self != "undefined" ? self : this, typeof window != "undefined" ? window : typeof global != "undefined" ? global : typeof self != "undefined" ? self : this);
