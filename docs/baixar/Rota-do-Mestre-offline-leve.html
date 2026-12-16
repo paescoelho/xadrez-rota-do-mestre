@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d10">
-<title>Xadrez · Rota do Mestre — v152</title>
+<title>Xadrez · Rota do Mestre — v153</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <meta property="og:title" content="Xadrez · Rota do Mestre">
 <meta property="og:description" content="Sua vez! Toque para ver a posição e responder a partida.">
@@ -71599,7 +71599,7 @@ Mestre.placementResult=function(res){
 
 /* Gancho de tela, preservando o roteamento e lógica já existentes. */
 var _mOldMenu=UiJs.menu;
-UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 10.12.2026');v.setAttribute('aria-label','Versão de 10 de dezembro de 2026');}};
+UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 16.12.2026');v.setAttribute('aria-label','Versão de 16 de dezembro de 2026');}};
 var _mOldTraining=App.training;
 App.training=function(){_mOldTraining();var g=UiJs.root.querySelector('.menu.hub .mgrid');if(g){UiJs.mitem(g,{t:'Laboratório de alto rendimento',d:'Desafios progressivos · cálculo profundo · biblioteca dos mestres',f:Mestre.hub,wide:true,hl:true,ico:'ct'});}};
 Mestre.training=function(){var base=Mestre.clamp(Profile.d.pzElo||1200,650,2650),seen=Profile.seenMap(),tasks=[];for(var i=0;i<18;i++){var rating=Mestre.clamp(base-180+i*65,500,2900),tags=i%4===0?["endgame"]:i%3===0?["long","veryLong"]:null,ps=Puzzles.pick(tags,rating-100,rating+120,1,seen,i%3===0?4:0);if(!ps.length)continue;var p=ps[0];seen.h[p.id]=true;tasks.push(Study.pzTask(p,i%3===0,i%4===0?"finais":i%3===0?"calculo":"tatica"));}Drills.run('Treino de alto rendimento',tasks,{back:App.training});};
@@ -83491,6 +83491,25 @@ var V152={
  });
  var start=function(){try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}};
  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+
+/* ======================= v153 — História do xadrez: sem a caixa de abertura, narração dentro da árvore ======================= */
+(function(){
+ if(typeof V25==='undefined'||!V25.histPage||typeof document==='undefined')return;
+ var hp0=V25.histPage;
+ V25.histPage=function(){
+  var r=hp0.apply(this,arguments);
+  try{
+   var cur=UiJs.cur;if(!cur)return r;
+   var b=cur.querySelector('.v25-narr'),call=b&&b.closest('.callout'),tr=cur.querySelector('.genealogy .genealogy-legend')||cur.querySelector('.genealogy .genealogy-sub');
+   if(b&&tr){var w=document.createElement('div');w.className='v153-narr';tr.parentNode.insertBefore(w,tr.nextSibling);w.appendChild(b);}
+   if(call&&!call.querySelector('.v25-narr'))call.style.display='none';
+  }catch(e){}
+  return r;
+ };
+ var st=document.createElement('style');
+ st.textContent='.v153-narr{display:flex;justify-content:center;margin:8px 0 4px}.v153-narr .v25-narr{margin:0}';
+ (document.head||document.documentElement).appendChild(st);
 })();
 
 Main.main();

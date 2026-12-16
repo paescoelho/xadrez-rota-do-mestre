@@ -2841,3 +2841,22 @@ var V152={
  var start=function(){try{mo.observe(document.body,{childList:true,subtree:true});}catch(e){}};
  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
+
+/* ======================= v153 — História do xadrez: sem a caixa de abertura, narração dentro da árvore ======================= */
+(function(){
+ if(typeof V25==='undefined'||!V25.histPage||typeof document==='undefined')return;
+ var hp0=V25.histPage;
+ V25.histPage=function(){
+  var r=hp0.apply(this,arguments);
+  try{
+   var cur=UiJs.cur;if(!cur)return r;
+   var b=cur.querySelector('.v25-narr'),call=b&&b.closest('.callout'),tr=cur.querySelector('.genealogy .genealogy-legend')||cur.querySelector('.genealogy .genealogy-sub');
+   if(b&&tr){var w=document.createElement('div');w.className='v153-narr';tr.parentNode.insertBefore(w,tr.nextSibling);w.appendChild(b);}
+   if(call&&!call.querySelector('.v25-narr'))call.style.display='none';
+  }catch(e){}
+  return r;
+ };
+ var st=document.createElement('style');
+ st.textContent='.v153-narr{display:flex;justify-content:center;margin:8px 0 4px}.v153-narr .v25-narr{margin:0}';
+ (document.head||document.documentElement).appendChild(st);
+})();
