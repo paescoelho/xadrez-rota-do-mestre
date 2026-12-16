@@ -2857,6 +2857,6 @@ var V152={
   return r;
  };
  var st=document.createElement('style');
- st.textContent='.v153-narr{display:flex;justify-content:center;margin:8px 0 4px}.v153-narr .v25-narr{margin:0}';
+ st.textContent='.genealogy:has(>.v153-narr){position:relative}.v153-narr{position:absolute;left:12px;top:12px;z-index:2;display:flex;justify-content:flex-start;margin:0}.v153-narr .v25-narr{margin:0}';
  (document.head||document.documentElement).appendChild(st);
 })();
