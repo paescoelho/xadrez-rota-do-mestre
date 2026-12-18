@@ -26286,7 +26286,7 @@ Mestre.placementResult=function(res){
 
 /* Gancho de tela, preservando o roteamento e lógica já existentes. */
 var _mOldMenu=UiJs.menu;
-UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 16.12.2026');v.setAttribute('aria-label','Versão de 16 de dezembro de 2026');}};
+UiJs.menu=function(items,info){_mOldMenu(items,info);var menu=UiJs.root.querySelector('.menu'),footer=menu&&menu.querySelector('.mfoot');if(footer){var v=UiJs.el('span','menu-version',footer,'Versão: 17.12.2026');v.setAttribute('aria-label','Versão de 17 de dezembro de 2026');}};
 var _mOldTraining=App.training;
 App.training=function(){_mOldTraining();var g=UiJs.root.querySelector('.menu.hub .mgrid');if(g){UiJs.mitem(g,{t:'Laboratório de alto rendimento',d:'Desafios progressivos · cálculo profundo · biblioteca dos mestres',f:Mestre.hub,wide:true,hl:true,ico:'ct'});}};
 Mestre.training=function(){var base=Mestre.clamp(Profile.d.pzElo||1200,650,2650),seen=Profile.seenMap(),tasks=[];for(var i=0;i<18;i++){var rating=Mestre.clamp(base-180+i*65,500,2900),tags=i%4===0?["endgame"]:i%3===0?["long","veryLong"]:null,ps=Puzzles.pick(tags,rating-100,rating+120,1,seen,i%3===0?4:0);if(!ps.length)continue;var p=ps[0];seen.h[p.id]=true;tasks.push(Study.pzTask(p,i%3===0,i%4===0?"finais":i%3===0?"calculo":"tatica"));}Drills.run('Treino de alto rendimento',tasks,{back:App.training});};
@@ -31008,7 +31008,18 @@ V27.panel=function(){
   if(!document.body.contains(load))return;
   var age=fresh?Math.round((Date.now()-cache.t)/60000):0;
   var err=r.filter(function(x){return x instanceof Error;}).length;
-  if(err===r.length){load.className='v27-load warn';load.innerHTML='Não foi possível ler os números. Confira se "Allow adding visitor counts on your website" está ligado no GoatCounter e se há internet.';return;}
+  if(err===r.length){
+   /* v155: não guarda a falha, mostra o motivo provável e oferece tentar de novo */
+   try{localStorage.removeItem(CK);}catch(e){}
+   var m0=String((r[0]&&r[0].message)||''),why;
+   if(/HTTP (401|403)/.test(m0))why='O GoatCounter recusou a leitura ('+m0+'). Ligue "Allow adding visitor counts on your website" em Settings do site no GoatCounter e salve.';
+   else if(/HTTP 429/.test(m0))why='O GoatCounter pediu uma pausa (muitas consultas seguidas). Espere alguns minutos e tente de novo.';
+   else if(/HTTP 5\d\d/.test(m0))why='O GoatCounter está fora do ar no momento ('+m0+'). Tente de novo mais tarde.';
+   else if(/HTTP/.test(m0))why='O GoatCounter respondeu '+m0+'. Confira se "Allow adding visitor counts on your website" está ligado.';
+   else why='O navegador não conseguiu falar com o GoatCounter. Os motivos mais comuns são bloqueador de anúncios ou rastreadores (uBlock, AdGuard, Brave, Firefox em modo estrito), que bloqueiam goatcounter.com, ou falta de internet. Libere o site no bloqueador e tente de novo.';
+   load.className='v27-load warn';load.textContent='Não foi possível ler os números. '+why;
+   var rb=UiJs.el('button','btn',load,'Tentar de novo');rb.type='button';rb.style.marginTop='10px';rb.onclick=function(){V27.force=true;V27.panel();};
+   return;}
   load.remove();
   var k=0,v=function(){var x=r[k++];return x instanceof Error?null:x;};
   var per=P.map(function(p){return [p[0],v()];});
